@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Forja Desktop</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Backdrop for Collapsible Sidebar Drawer -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- Collapsible Navigation Sidebar (Closed by Default) -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="brand" id="brandHome" title="Forja Desktop">
+          <img src="./icon.png" alt="فرجة VIP" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">FORJA</span>
+            <span class="brand-sub" id="brandSubLabel">VIP DESKTOP</span>
+          </div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-section">
+        <button class="nav-item active" data-nav="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+          </svg>
+          <span data-i18n="nav_home">الرئيسية</span>
+        </button>
+        <button class="nav-item" data-nav="library" id="navLibraryBtn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/>
+          </svg>
+          <span data-i18n="nav_library">المكتبة المحلية</span>
+          <span class="nav-badge hidden" id="navLibraryBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="downloads" id="navDownloadsBtn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/>
+          </svg>
+          <span data-i18n="nav_downloads">التحميلات</span>
+          <span class="nav-badge hidden" id="navDownloadsBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="settings" id="navSettingsBtn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span data-i18n="nav_settings">الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <div class="nav-group-label" data-i18n="nav_catalog">الأقسام</div>
+      <nav class="nav-section nav-categories" id="sidebarCategories"></nav>
+
+      <div class="sidebar-footer">
+        <button class="folder-btn" id="openDownloadDirBtn" title="فتح مجلد التحميل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+          <span data-i18n="open_folder">فتح مجلد التحميل</span>
+        </button>
+        <div class="credit-badge" dir="ltr" title="Made with love by Moorix101">
+          <span>Made with</span>
+          <span class="heart" aria-hidden="true">♥</span>
+          <span>by <strong>Moorix101</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <div class="ambient-glow" aria-hidden="true"></div>
+
+      <!-- Sticky Top Bar -->
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="menu-toggle-btn" id="sidebarToggleBtn" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <span class="menu-dl-dot hidden" id="menuDlDot"></span>
+          </button>
+          <button class="topbar-brand-btn" id="topbarBrandBtn" title="Forja Desktop">
+            <img src="./icon.png" alt="فرجة VIP" class="topbar-brand-icon" />
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input
+            type="text"
+            id="globalSearchInput"
+            class="search-input"
+            autocomplete="off"
+            placeholder="ابحث عن فيلم أو مسلسل أو الصق رابط forja.ma..."
+          />
+          <button class="search-clear hidden" id="searchClearBtn" aria-label="Clear">&times;</button>
+          <kbd class="search-kbd">/</kbd>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="live-dl-pill hidden" id="liveDownloadPill">
+            <span class="pulse-dot"></span>
+            <span id="liveDownloadText">0 MB/s</span>
+          </button>
+
+          <div class="lang-switch" id="langSwitch">
+            <button class="lang-btn active" data-lang="ar">عربي</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Optional FFmpeg warning banner (shown only if FFmpeg missing) -->
+      <div class="alert-banner hidden" id="ffmpegWarnBanner">
+        <span data-i18n="toast_ffmpeg_missing">FFmpeg introuvable — requis pour fusionner en MP4</span>
+        <button class="btn btn-ghost btn-sm" id="dismissWarnBtn">&times;</button>
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <main class="main-content" id="mainContent"></main>
+
+      <!-- Floating Sticky Batch Selection Bar -->
+      <div class="batch-dock hidden" id="batchDock">
+        <div class="batch-dock-inner">
+          <div class="batch-dock-count">
+            <span class="dock-dot"></span>
+            <span id="batchDockText">0 selected</span>
+          </div>
+          <div class="batch-dock-meta" id="batchDockMeta">Best · No Subtitles</div>
+          <div class="batch-dock-actions">
+            <button class="btn btn-ghost btn-sm" id="batchDockClear" data-i18n="clear_selection">Clear</button>
+            <button class="btn btn-primary btn-sm" id="batchDockDownload">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              <span id="batchDockBtnText">Download</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen In-App Cinema Video Player Overlay (HLS.js + Offline MP4) -->
+  <div class="cinema-player hidden" id="playerModal" dir="ltr">
+    <div class="player-topbar" id="playerTopbar">
+      <button class="player-back-btn" id="playerCloseBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M19 12H5m0 0l6 6m-6-6l6-6"/>
+        </svg>
+        <span data-i18n="back">Retour</span>
+      </button>
+      <div class="player-titles">
+        <div class="player-show-title" id="playerShowTitle" dir="auto">Forja</div>
+        <div class="player-ep-title" id="playerEpTitle" dir="auto"></div>
+      </div>
+      <div class="player-top-right">
+        <span class="player-mode-pill" id="playerModePill">HLS</span>
+      </div>
+    </div>
+
+    <div class="player-stage" id="playerStage">
+      <video id="cinemaVideo" playsinline></video>
+      <div class="player-spinner hidden" id="playerSpinner"></div>
+      <button class="player-center-btn hidden" id="playerCenterPlay" aria-label="Play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </button>
+    </div>
+
+    <div class="player-controls" id="playerControls">
+      <div class="scrubber-track" id="scrubberTrack">
+        <div class="scrubber-buffered" id="scrubberBuffered"></div>
+        <div class="scrubber-fill" id="scrubberFill"></div>
+        <div class="scrubber-thumb" id="scrubberThumb"></div>
+      </div>
+
+      <div class="player-controls-row">
+        <div class="player-controls-left">
+          <button class="pctrl-btn" id="playerPlayPauseBtn" title="Play / Pause (Space)">
+            <svg id="pIconPlay" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="pIconPause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+
+          <button class="pctrl-btn" id="playerRewBtn" title="-10s (Left Arrow)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2.5 4v6h6"/><path d="M4.2 15a8.5 8.5 0 1 0 2.1-8.8L2.5 10"/>
+            </svg>
+            <span class="pctrl-skip-num">10</span>
+          </button>
+
+          <button class="pctrl-btn" id="playerFwdBtn" title="+10s (Right Arrow)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 4v6h-6"/><path d="M19.8 15a8.5 8.5 0 1 1-2.1-8.8L21.5 10"/>
+            </svg>
+            <span class="pctrl-skip-num">10</span>
+          </button>
+
+          <button class="pctrl-btn pctrl-next hidden" id="playerNextBtn" title="Next Episode">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+
+          <div class="player-volume-wrap">
+            <button class="pctrl-btn" id="playerMuteBtn" title="Mute (M)">
+              <svg id="pIconVol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+              </svg>
+              <svg id="pIconMuted" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+              </svg>
+            </button>
+            <input type="range" id="playerVolume" class="player-vol-slider" min="0" max="1" step="0.05" value="1" />
+          </div>
+
+          <div class="player-time">
+            <span id="playerTimeCur">00:00</span>
+            <span class="player-time-sep">/</span>
+            <span id="playerTimeDur">00:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls-right">
+          <div class="player-menu-wrap hidden" id="playerSubMenuWrap">
+            <button class="pctrl-pill" id="playerSubBtn">CC</button>
+            <div class="player-dropdown hidden" id="playerSubDropdown"></div>
+          </div>
+
+          <div class="player-menu-wrap" id="playerQualityMenuWrap">
+            <button class="pctrl-pill" id="playerQualityBtn">Auto</button>
+            <div class="player-dropdown hidden" id="playerQualityDropdown"></div>
+          </div>
+
+          <button class="pctrl-btn" id="playerFsBtn" title="Fullscreen (F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./hls.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+*.spec.bak
+
+# Local runtime & OS files
+.DS_Store
+Thumbs.db
+*.log
+*.lnk
+*.mp4
+*.ts
+*.srt
+*.vtt
+.forja_tmp_*/
