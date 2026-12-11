@@ -1,106 +1,125 @@
 <div align="center">
-  <img src="./assets/icon.png" alt="Forja VIP" width="128" height="128" />
-  <h1>فرجة VIP — Forja VIP</h1>
-  <p><strong>تفرّج وحمّل الأفلام، المسلسلات، المسرحيات والوثائقيات المغربية من Forja.ma فابور، بلا إعلانات وبأعلى جودة (1080p)</strong></p>
+  <img src="./assets/icon.png" alt="Forja VIP Logo" width="112" />
+  <h1>Forja VIP</h1>
+  <p><strong>Desktop Cinema Suite to Browse, Stream, and Batch-Download Free Moroccan VOD Content from Forja.ma in up to 1080p Full HD</strong></p>
 
   <p>
-    <strong>الدارجة المغربية</strong> ·
-    <a href="./README.ar.md">العربية</a> ·
-    <a href="./README.fr.md">Français</a> ·
-    <a href="./README.en.md">English</a>
+    <strong>English</strong> ·
+    <a href="./README.ar.md">العربية</a>
   </p>
 
   <p>
     <a href="https://github.com/abderrahmane-abt/ForjaVIP/releases/latest/download/ForjaVIP-Windows-x64.exe">
-      <img src="https://img.shields.io/badge/تحميل_مباشر_لويندوز-ForjaVIP_Windows_x64.exe-b814f5?style=for-the-badge&logo=windows&logoColor=white" alt="تحميل مباشر لويندوز" />
+      <img src="https://img.shields.io/badge/Direct_Download_Windows-ForjaVIP_Windows_x64.exe-b814f5?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" />
     </a>
     <a href="https://github.com/abderrahmane-abt/ForjaVIP/releases">
-      <img src="https://img.shields.io/badge/كل_الإصدارات-Releases-7c14e8?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" />
+      <img src="https://img.shields.io/badge/All_Releases-GitHub_Releases-7c14e8?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" />
     </a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/HLS.js-000000?style=for-the-badge&logo=javascript&logoColor=white" alt="HLS.js" />
+    <img src="https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
+    <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   </p>
 </div>
 
 ---
 
-<div dir="rtl" align="right">
+## Overview
 
-## شنو هو فرجة VIP؟
+**Forja VIP** is a standalone desktop application (Windows & Linux) for browsing, **streaming directly inside the app**, managing an **Offline Media Library**, and **batch-downloading** free public Moroccan movies, series, theatre plays, and documentaries from **[Forja.ma](https://forja.ma)** (SNRT's official public streaming platform).
 
-**فرجة VIP** هو تطبيق ديال البيسي (Windows / Linux) صايبناه باش تقدر تقلّب، تفرّج ديريكت، ولا تحمّل المسلسلات والأفلام والمسرحيات المغربية اللي كاينة فابور فـ **[Forja.ma](https://forja.ma)** (منصة الشركة الوطنية للإذاعة والتلفزة SNRT) وتخليها عندك فالبيسي تفرّج فيها وقتما بغيتي **بلا أنترنت**.
-
-ما خاصك تانسطالي لا Python لا FFmpeg لا والو — غير تيليشارجي ملف `.exe` واحد، كليكي عليه جوج مرات وبدا الفرجة!
+The Windows `.exe` release is **100% standalone with FFmpeg bundled inside** — no Python, FFmpeg, or external tools required.
 
 ---
 
-## كيفاش تخدم التطبيق؟ (3 خطوات ساهلة للمبتدئين)
+## Quick Start (Windows Release)
 
-1. **تيليشارجي التطبيق:** كليكي على الزر الموف لفوق (**تحميل مباشر لويندوز**) ولا دخل لصفحة **[Releases](https://github.com/abderrahmane-abt/ForjaVIP/releases)** وتيليشارجي ملف `ForjaVIP-Windows-x64.exe`.
-2. **حلّ التطبيق:** كليكي جوج مرات على `ForjaVIP-Windows-x64.exe`.
-   > **ملاحظة مهمة للمبتدئين:** يلا طلع ليك ميساج ديال **Windows SmartScreen** (حماية ويندوز)، هادا عادي حيت التطبيق مجاني ومفتوح المصدر وما فيهش شهادة تجارية. غير كليكي على **"More info" (معلومات إضافية)** ومن بعد **"Run anyway" (تشغيل على أي حال)**.
-3. **تفرّج ولا حمّل:**
-   - قلّب على أي مسلسل ولا فيلم (حتى بالدارجة بحال `lalla mnana` ولا `kabor`، ولا لصّق رابط من `forja.ma`).
-   - كليكي على **مشاهدة** باش تفرّج ديريكت وسط التطبيق، ولا **تحميل** باش تحفظ الحلقة ولا الموسم كامل فملف `.mp4` نقي.
-   - القائمة الجانبية مسدودة فالأول باش تبقى الشاشة كبيرة، وقتما بغيتي تحلّها كليكي على زر القائمة (**☰**) لفوق.
-
----
-
-## شنو كاين فالتطبيق؟ (المميزات)
-
-- **مشغل فيديو سينمائي مدمج (بحال Netflix / Stremio):**
-  - تفرّج فالحلقات، الأفلام، وحتى **الإعلانات الرسمية (Trailers)** ديريكت وسط التطبيق.
-  - بدّل الجودة وقتما بغيتي (`Auto`, `1080p`, `720p`, `360p`, `180p`)، فعّل الترجمة، وزيد للحلقة الجاية بكليكة وحدة.
-  - اختصارات الكلافيي: `Space` (إيقاف/تشغيل)، الأسهم `←` / `→` (رجوع/تقديم 10 ثواني)، `F` (ملء الشاشة)، `M` (كتم الصوت)، `Esc` (خروج).
-- **مكتبة محلية بلا أنترنت (Offline Library):**
-  - أي فيلم ولا حلقة حمّلتيها كتبان تلقائياً فـ **المكتبة المحلية** بالصورة ديالها وتقدر تفرّج فيها بلا كونيكسيون.
-- **تحميل سريع ومضمون بلا أي مشكل فالصوت (Zero-Drift):**
-  - محرك تحميل خاص كيجبد الحلقات بسرعة عالية (حتى 16 اتصال متوازي) وبلا ما يحتاج `yt-dlp`.
-  - يدمج الفيديو والصوت فـ `.mp4` بدون فقدان الجودة و**بلا تأخر فالصوت نهائياً**.
-  - تقدر تحمّل **موسم كامل دفعة وحدة**، وتوقف التحميل وتكملو وقتما بغيتي (`Pause / Resume`).
-  - كينظم ليك الملفات بوحدو: `اسم المسلسل / Saison 01 / S01E01.mp4`، مع إمكانية تحميل ودمج الترجمة (`AR`, `FR`, `EN`, `TZM`).
-- **بحث ذكي بالدارجة + كاش للويفي التقيل:**
-  - واخا تكتب `lalla mnana` ولا `kabor` غادي يلقى ليك العمل بلا صداع، وكيعقل على الصور محلياً باش يبقاو يبانو دغيا حتى يلا كان الويفي ضعيف.
-- **إعدادات ساهلة للمبتدئين:**
-  - الإعدادات كيبانو فيها غير 3 حوايج أساسيين (مجلد التحميل، الجودة، اللغة)، والإعدادات المتقدمة مسدودة افتراضياً مع تنبيه باش حتى واحد ما يخسر شي حاجة بالغلط.
-- **3 لغات:** العربية (افتراضية)، الفرنسية، والإنجليزية.
+1. **Download:** Click **Direct Download Windows** above or download `ForjaVIP-Windows-x64.exe` from **[Releases](https://github.com/abderrahmane-abt/ForjaVIP/releases)**.
+2. **Launch:** Double-click `ForjaVIP-Windows-x64.exe`.
+   > **Windows SmartScreen Note:** On first launch, Windows may show a SmartScreen warning because this is a free open-source binary without a commercial code-signing certificate. Click **More info** and then **Run anyway**.
+3. **Watch or Download:**
+   - Search any title (supports Moroccan Darija spellings such as `lalla mnana` or `kabor`, or paste any `forja.ma/content/...` URL).
+   - Click **Watch** to stream immediately in the built-in Cinema Player, or **Download** to save movies and full seasons as clean `.mp4` files.
 
 ---
 
-## للمطورين (التشغيل من الكود المصدري)
+## Key Features
 
-</div>
+- **Built-in Cinema Video Player (HLS.js + Local MP4):**
+  - Streams episodes, movies, and official trailers directly in-app.
+  - Interactive quality switcher (`Auto`, `1080p`, `720p`, `360p`, `180p`), subtitle toggles, and Next Episode controls.
+  - Keyboard shortcuts: `Space` (Play/Pause), `Left`/`Right` (±10s), `Up`/`Down` (Volume), `M` (Mute), `F` (Fullscreen), `Esc` (Close).
+- **Offline Media Library:**
+  - Automatically scans your downloads folder (`Show/Saison 01/...`), extracts cached thumbnails, serves local `.mp4` files with byte-range seeking, and loads sidecar `.srt` subtitles offline.
+- **Zero-Drift Multi-Threaded Native HLS Downloader:**
+  - Parallel segment engine (2–16 workers) with no `yt-dlp` dependency.
+  - Lossless MP4 remuxing via FFmpeg (`-f hls -c copy -movflags +faststart`) with **0.00 ms A/V drift**.
+  - Whole-season batch queueing, Pause/Resume, crash recovery, automatic folder organization, and VTT-to-SRT subtitle extraction (`AR`, `FR`, `EN`, `TZM`).
+- **Trilingual Interface & Local Cover Cache:**
+  - Supports Arabic (RTL), French, and English, with smart Darija transliteration search and local disk cover caching for slow connections.
+- **Beginner-Safe Settings:**
+  - Exposes the 3 essential controls by default (Download Folder, Quality, Catalog Language), with a locked-off Advanced Settings section and 1-click Reset.
+
+---
+
+## Project Structure
+
+```text
+ForjaVIP/
+├── app.py                        # Desktop entry point (pywebview / --browser / --server-only)
+├── cli.py                        # Headless CLI batch downloader
+├── build.py                      # Single-file PyInstaller builder with bundled FFmpeg
+├── Dockerfile                    # Docker image for FORJA_WEB_MODE=1 hosting
+├── assets/                       # Application icons (icon.png, icon.ico)
+├── docs/
+│   ├── API_AND_DESIGN.md         # Internal architecture and API reference
+│   └── HOSTING.md                # GitHub Pages + Docker VPS deployment guide
+├── forja/
+│   ├── api.py                    # Catalog API, TTL cache, Darija fuzzy search, HLS signing
+│   ├── downloader.py             # Multi-threaded zero-drift HLS downloader
+│   ├── library.py                # Offline media library scanner and thumbnail cache
+│   ├── server.py                 # Local HTTP/SSE server, HLS proxy, and Web Mode
+│   ├── config.py                 # Persistent configuration and FFmpeg resolution
+│   └── logger.py                 # Rotating diagnostic logger
+├── web/                          # Frontend Cinema UI (HTML, CSS, JS, bundled HLS.js)
+├── fallback/                     # Emergency Chrome MV3 extension + local bridge
+├── requirements.txt              # Runtime dependencies
+├── requirements-build.txt        # Packaging dependencies
+└── LICENSE                       # MIT License
+```
+
+---
+
+## Running from Source
 
 ```bash
 git clone https://github.com/abderrahmane-abt/ForjaVIP.git
 cd ForjaVIP
 pip install -r requirements.txt
 
-# تشغيل واجهة سطح المكتب
+# Launch Desktop App
 python app.py
 
-# تشغيل أداة الطرفية (CLI) للتحميل السريع من السيرفر أو Terminal
+# Headless CLI Batch Downloader
 python cli.py --search "lalla mnana"
 python cli.py --slug dar-al-warata --episodes 1-3 --quality 720
 
-# بناء ملف .exe مستقل مدمج مع FFmpeg
+# Build standalone executable with bundled FFmpeg
 pip install -r requirements-build.txt
 python build.py
 ```
 
-<div dir="rtl" align="right">
-
-- **الاستضافة على الويب (Web Mode):** كيدعم التشغيل كسيرفر ويب مع GitHub Pages + Docker (شوف [`HOSTING.md`](./HOSTING.md)).
-- **خطة الطوارئ (Fallback):** فحالة تبدلات طريقة التوقيع فالمستقبل، كاين مجلد [`fallback/`](./fallback) فيه إضافة Chrome جاهزة للاستخدام مع `cli.py --url`.
+- **Architecture & API Docs:** See [`docs/API_AND_DESIGN.md`](./docs/API_AND_DESIGN.md).
+- **Web Hosting Mode:** Ready for GitHub Pages + Docker VPS (`FORJA_WEB_MODE=1`) — see [`docs/HOSTING.md`](./docs/HOSTING.md).
+- **Emergency Fallback:** Includes [`fallback/`](./fallback) (Chrome MV3 token capture extension + local bridge) compatible with `cli.py --url`.
 
 ---
 
-## تنبيه قانوني والترخيص
+## Disclaimer & License
 
-منصة **Forja.ma** هي منصة عمومية مجانية تابعة للشركة الوطنية للإذاعة والتلفزة (SNRT). هاد التطبيق مصاوب للاستعمال الشخصي والمشاهدة بدون أنترنت للمحتوى العمومي المجاني فقط.
+**Forja.ma** is a free public Moroccan streaming platform operated by SNRT. This tool is intended solely for personal offline viewing of publicly accessible free content.
 
-مفتوح المصدر تحت رخصة **MIT** — شوف [`LICENSE`](./LICENSE).
-
-</div>
-
-<p align="center">
-  Made with ♥ by <strong>Moorix101</strong>
-</p>
+Licensed under the **MIT License** — see [`LICENSE`](./LICENSE).
