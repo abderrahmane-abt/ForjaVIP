@@ -2270,7 +2270,71 @@ input[type="range"]::-webkit-slider-thumb {
 .player-top-right {
   min-width: 84px;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.player-wifi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.player-wifi-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.player-wifi-btn:hover {
+  background: rgba(184, 20, 245, 0.28);
+  border-color: rgba(214, 51, 255, 0.55);
+  color: #fff;
+}
+
+.player-wifi-btn.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.58);
+  color: #6ee7b7;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.28);
+}
+
+.player-cache-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e4e8f4;
+  white-space: nowrap;
+}
+
+.player-cache-pill.is-cache {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
+}
+
+.player-cache-pill.is-limit,
+.player-cache-pill.is-recovering {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fde68a;
 }
 
 .player-mode-pill {
@@ -2778,4 +2842,91 @@ input[type="range"]::-webkit-slider-thumb {
   background: rgba(245, 158, 11, 0.14);
   color: var(--warn);
   border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* Smart Watch Cache Usage Meter & Episode Cache Badges */
+.cache-usage-box {
+  background: rgba(9, 5, 18, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cache-usage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cache-usage-numbers {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cache-usage-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cache-usage-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cache-usage-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-hover));
+  transition: width 0.25s ease;
+}
+
+.cache-usage-fill.near-full {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.cache-limit-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+.cache-subsettings.dimmed {
+  opacity: 0.58;
+}
+
+.ep-cache-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(184, 20, 245, 0.16);
+  color: #eab8ff;
+  border: 1px solid rgba(214, 51, 255, 0.38);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 99px;
+}
+
+.ep-cache-pill.full {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.4);
 }

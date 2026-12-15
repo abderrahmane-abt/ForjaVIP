@@ -23,6 +23,10 @@ def default_download_dir() -> str:
     return str(downloads)
 
 
+def default_stream_cache_dir() -> str:
+    return str(CONFIG_DIR / "stream_cache")
+
+
 DEFAULT_CONFIG: Dict[str, Any] = {
     "download_dir": default_download_dir(),
     "ui_lang": "ar",          # "ar", "fr", "en"
@@ -35,6 +39,12 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "save_subtitle_file": True,
     "organize_by_show": True,
     "use_image_proxy": True,
+    # Smart Watch Cache & Slow Wi-Fi Mode (v2.1+)
+    "stream_cache_enabled": False,
+    "stream_cache_dir": default_stream_cache_dir(),
+    "stream_cache_max_gb": 10.0,
+    "stream_cache_policy": "stop",  # "stop" | "auto_evict"
+    "slow_wifi_mode": False,
 }
 
 
@@ -154,11 +164,25 @@ class ConfigManager:
                     expanded = str(Path(value).expanduser())
                     Path(expanded).mkdir(parents=True, exist_ok=True)
                     value = expanded
+                elif key == "stream_cache_dir" and isinstance(value, str) and value.strip():
+                    expanded = str(Path(value).expanduser())
+                    Path(expanded).mkdir(parents=True, exist_ok=True)
+                    value = expanded
+                elif key == "stream_cache_max_gb":
+                    try:
+                        value = round(max(0.5, min(500.0, float(value))), 2)
+                    except (ValueError, TypeError):
+                        value = 10.0
+                elif key == "stream_cache_policy":
+                    val = str(value or "stop").strip().lower()
+                    value = val if val in ("stop", "auto_evict") else "stop"
                 elif key in (
                     "embed_subtitles",
                     "save_subtitle_file",
                     "organize_by_show",
                     "use_image_proxy",
+                    "stream_cache_enabled",
+                    "slow_wifi_mode",
                 ):
                     value = bool(value)
                 self._config[key] = value
@@ -166,14 +190,19 @@ class ConfigManager:
             return dict(self._config)
 
     def reset_advanced(self) -> Dict[str, Any]:
-        """Restore safe recommended advanced defaults while keeping user folder & UI language."""
+        """Restore safe recommended advanced defaults while keeping user folders, watch cache & language."""
         with self._lock:
-            keep_dir = self._config.get("download_dir", default_download_dir())
-            keep_ui = self._config.get("ui_lang", "ar")
-            keep_cat = self._config.get("catalog_lang", "ar")
+            keep_keys = (
+                "download_dir",
+                "ui_lang",
+                "catalog_lang",
+                "stream_cache_enabled",
+                "stream_cache_dir",
+                "stream_cache_max_gb",
+                "slow_wifi_mode",
+            )
+            preserved = {k: self._config.get(k, DEFAULT_CONFIG[k]) for k in keep_keys}
             self._config = dict(DEFAULT_CONFIG)
-            self._config["download_dir"] = keep_dir
-            self._config["ui_lang"] = keep_ui
-            self._config["catalog_lang"] = keep_cat
+            self._config.update(preserved)
             self._save_unlocked()
             return dict(self._config)

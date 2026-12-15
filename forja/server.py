@@ -21,11 +21,12 @@ from typing import Any, Callable, Dict, Optional
 from urllib.parse import parse_qs, quote, unquote, urljoin, urlparse
 
 from . import __version__
-from .api import ForjaAPI, append_query
+from .api import ForjaAPI, append_query, normalize_url_path
 from .config import ConfigManager, IMAGE_CACHE_DIR, find_ffmpeg, get_resource_path
 from .downloader import DownloadManager, _select_variant, open_path_in_os, sanitize_filename
 from .library import OfflineLibrary, srt_to_vtt
 from .logger import get_logger, log_file_path
+from .stream_cache import StreamCacheManager, canonical_url_info
 
 logger = get_logger("Forja.Server")
 
@@ -133,11 +134,12 @@ class ForjaAppServer:
     ) -> None:
         self.config = ConfigManager()
         self.api = ForjaAPI()
+        self.web_mode = os.environ.get("FORJA_WEB_MODE", "").lower() in ("1", "true", "yes")
+        self.stream_cache = StreamCacheManager(self.api, self.config, web_mode=self.web_mode)
         self.downloads = DownloadManager(self.api, self.config)
         self.library = OfflineLibrary(self.config, self.downloads)
         self.web_dir = get_resource_path("web").resolve()
         self.folder_picker = folder_picker
-        self.web_mode = os.environ.get("FORJA_WEB_MODE", "").lower() in ("1", "true", "yes")
         self.cors_origin = os.environ.get("FORJA_CORS_ORIGIN", "").strip()
         self._shutdown_event = threading.Event()
         self._img_lock = threading.Lock()
@@ -156,7 +158,10 @@ class ForjaAppServer:
                     self.send_header("Access-Control-Allow-Origin", server_ref.cors_origin)
                     self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, HEAD, OPTIONS")
                     self.send_header("Access-Control-Allow-Headers", "Content-Type, Range")
-                    self.send_header("Access-Control-Expose-Headers", "Content-Length, Content-Range, Accept-Ranges")
+                    self.send_header(
+                        "Access-Control-Expose-Headers",
+                        "Content-Length, Content-Range, Accept-Ranges, X-Forja-Cache, X-Forja-Cached-Height, X-Forja-Cached-Percent",
+                    )
 
             def do_OPTIONS(self) -> None:
                 self.send_response(HTTPStatus.NO_CONTENT)
@@ -182,6 +187,7 @@ class ForjaAppServer:
                 data: bytes,
                 content_type: str,
                 cache_control: str = "no-store",
+                extra_headers: Optional[Dict[str, str]] = None,
             ) -> None:
                 try:
                     self.send_response(status)
@@ -189,6 +195,9 @@ class ForjaAppServer:
                     self.send_header("Content-Type", content_type)
                     self.send_header("Content-Length", str(len(data)))
                     self.send_header("Cache-Control", cache_control)
+                    if extra_headers:
+                        for hk, hv in extra_headers.items():
+                            self.send_header(hk, hv)
                     self.end_headers()
                     self.wfile.write(data)
                 except (BrokenPipeError, ConnectionResetError, OSError):
@@ -348,23 +357,63 @@ class ForjaAppServer:
                 self._send_bytes(HTTPStatus.OK, FALLBACK_POSTER_SVG, "image/svg+xml", "no-store")
 
             def _serve_hls_master(self, video_id: str, stream_url: Optional[str]) -> None:
-                """Sign a Forja stream (episode, movie, or trailer) and rewrite master playlist through local proxy."""
+                """Sign a Forja stream (episode, movie, or trailer), register Watch Cache metadata, and rewrite master playlist."""
                 if not video_id and not stream_url:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Missing video_id or stream_url"})
                     return
 
-                info = server_ref.api.resolve_stream(video_id or "trailer", stream_url)
-                raw_base = info["raw_url"]
-                token_query = info.get("token_query") or ""
-                master_text = info.get("master_text") or ""
+                cache_vid = str(video_id or "").strip()
+                if (not cache_vid or cache_vid == "trailer") and stream_url:
+                    aid, _, _ = canonical_url_info(stream_url)
+                    if aid != "misc":
+                        cache_vid = aid
+                if not cache_vid:
+                    cache_vid = "trailer"
+
+                master_source = "LIVE"
+                try:
+                    info = server_ref.api.resolve_stream(video_id or "trailer", stream_url)
+                    raw_base = info["raw_url"]
+                    token_query = info.get("token_query") or ""
+                    master_text = info.get("master_text") or ""
+                    server_ref.stream_cache.register_master(
+                        cache_vid,
+                        raw_base,
+                        master_text,
+                        info.get("variants") or [],
+                        info.get("audio_tracks") or [],
+                        info.get("subtitle_tracks") or [],
+                    )
+                except Exception as exc:
+                    cached = server_ref.stream_cache.get_cached_master(cache_vid)
+                    if not cached and stream_url:
+                        aid, _, _ = canonical_url_info(stream_url)
+                        if aid != "misc":
+                            cached = server_ref.stream_cache.get_cached_master(aid)
+                    if not cached:
+                        raise exc
+                    logger.info(f"Serving cached offline master playlist for video_id={cache_vid}: {exc}")
+                    raw_base = cached["raw_base"]
+                    master_text = cached["master_text"]
+                    token_query = ""
+                    master_source = "CACHE-OFFLINE"
+
+                v_stat = server_ref.stream_cache.get_video_status(cache_vid)
+                extra_hdrs = {
+                    "X-Forja-Cache": master_source,
+                    "X-Forja-Cached-Height": str(v_stat.get("preferred_height") or 0),
+                    "X-Forja-Cached-Percent": str(v_stat.get("percent") or 0),
+                }
 
                 # If upstream returned a media playlist directly (not a master playlist), rewrite segments directly
                 if "#EXTINF:" in master_text and "#EXT-X-STREAM-INF:" not in master_text:
-                    rewritten = self._rewrite_media_playlist(master_text, raw_base, token_query)
+                    rewritten, seg_urls = self._rewrite_media_playlist(master_text, raw_base, token_query)
+                    server_ref.stream_cache.register_variant_playlist(raw_base, master_text, seg_urls)
                     self._send_bytes(
                         HTTPStatus.OK,
                         rewritten.encode("utf-8"),
                         "application/vnd.apple.mpegurl; charset=utf-8",
+                        extra_headers=extra_hdrs,
                     )
                     return
 
@@ -383,16 +432,23 @@ class ForjaAppServer:
                         rewritten_lines.append(line)
 
                 body = "\n".join(rewritten_lines).encode("utf-8")
-                self._send_bytes(HTTPStatus.OK, body, "application/vnd.apple.mpegurl; charset=utf-8")
+                self._send_bytes(
+                    HTTPStatus.OK,
+                    body,
+                    "application/vnd.apple.mpegurl; charset=utf-8",
+                    extra_headers=extra_hdrs,
+                )
 
             @staticmethod
-            def _rewrite_media_playlist(content: str, playlist_url: str, token_query: str) -> str:
-                clean_base = playlist_url.split("?", 1)[0]
-                out = []
+            def _rewrite_media_playlist(content: str, playlist_url: str, token_query: str) -> tuple[str, list[str]]:
+                clean_base = normalize_url_path(playlist_url.split("?", 1)[0])
+                out: list[str] = []
+                seg_urls: list[str] = []
                 for line in content.splitlines():
                     stripped = line.strip()
                     if stripped and not stripped.startswith("#"):
                         abs_u = append_query(urljoin(clean_base, stripped), token_query)
+                        seg_urls.append(abs_u)
                         out.append(f"/api/hls/segment?url={quote(abs_u, safe='')}")
                     elif (stripped.startswith("#EXT-X-MAP") or stripped.startswith("#EXT-X-KEY")) and 'URI="' in stripped:
                         def repl_uri(m: re.Match) -> str:
@@ -401,53 +457,104 @@ class ForjaAppServer:
                         out.append(re.sub(r'URI="([^"]+)"', repl_uri, stripped))
                     else:
                         out.append(line)
-                return "\n".join(out)
+                return "\n".join(out), seg_urls
 
             def _serve_hls_variant(self, target_url: str) -> None:
                 if not target_url or not _is_allowed_proxy_url(target_url):
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid HLS variant URL"})
                     return
-                resp = server_ref.api.session.get(target_url, timeout=(8, 18))
-                if resp.status_code != 200:
-                    self._send_bytes(resp.status_code, resp.content, "text/plain; charset=utf-8")
-                    return
-                token_query = target_url.split("?", 1)[1] if "?" in target_url else ""
-                rewritten = self._rewrite_media_playlist(resp.text, target_url, token_query)
+
+                clean_base = normalize_url_path(target_url.split("?", 1)[0])
+                fetch_url = target_url
+                playlist_text: Optional[str] = None
+                cache_tag = "LIVE"
+                last_status = 502
+
+                for attempt in range(3):
+                    try:
+                        resp = server_ref.api.session.get(fetch_url, timeout=(8, 18))
+                        last_status = resp.status_code
+                        if resp.status_code == 200 and resp.text:
+                            playlist_text = resp.text
+                            break
+                        if resp.status_code in (401, 403) and attempt < 2:
+                            fresh = server_ref.stream_cache.get_fresh_token_for_url(clean_base, force_refresh=True)
+                            if fresh:
+                                fetch_url = append_query(clean_base, fresh)
+                                continue
+                    except Exception as exc:
+                        logger.debug(f"HLS variant fetch attempt {attempt + 1}/3 failed: {exc}")
+                    time.sleep(0.3 * (attempt + 1))
+
+                if playlist_text is None:
+                    cached_text = server_ref.stream_cache.get_cached_variant(clean_base)
+                    if cached_text:
+                        playlist_text = cached_text
+                        cache_tag = "HIT-DISK"
+                    else:
+                        self._send_bytes(last_status, b"HLS variant unavailable", "text/plain; charset=utf-8")
+                        return
+
+                token_query = fetch_url.split("?", 1)[1] if "?" in fetch_url else ""
+                rewritten, seg_urls = self._rewrite_media_playlist(playlist_text, clean_base, token_query)
+                server_ref.stream_cache.register_variant_playlist(fetch_url, playlist_text, seg_urls)
                 self._send_bytes(
                     HTTPStatus.OK,
                     rewritten.encode("utf-8"),
                     "application/vnd.apple.mpegurl; charset=utf-8",
+                    extra_headers={"X-Forja-Cache": cache_tag},
                 )
 
             def _serve_hls_segment(self, target_url: str) -> None:
                 if not target_url or not _is_allowed_proxy_url(target_url):
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid segment URL"})
                     return
-                req_headers: Dict[str, str] = {}
-                if "Range" in self.headers:
-                    req_headers["Range"] = self.headers["Range"]
-                try:
-                    with server_ref.api.session.get(
-                        target_url,
-                        headers=req_headers,
-                        stream=True,
-                        timeout=(8, 20),
-                    ) as resp:
-                        self.send_response(resp.status_code)
-                        self._add_cors_headers()
-                        for hk in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"):
-                            hv = resp.headers.get(hk)
-                            if hv:
-                                self.send_header(hk, hv)
-                        if "Content-Length" not in resp.headers:
-                            self.send_header("Connection", "close")
-                            self.close_connection = True
-                        self.end_headers()
-                        for chunk in resp.iter_content(chunk_size=65536):
-                            if chunk:
-                                self.wfile.write(chunk)
-                except (BrokenPipeError, ConnectionResetError, OSError):
-                    pass
+
+                data, ctype, status, cache_tag = server_ref.stream_cache.get_or_fetch_segment(
+                    target_url,
+                    trigger_prefetch=True,
+                )
+                if status != 200 or data is None:
+                    self._send_bytes(
+                        status if 400 <= status < 600 else HTTPStatus.BAD_GATEWAY,
+                        b"Segment unavailable",
+                        "text/plain; charset=utf-8",
+                        extra_headers={"X-Forja-Cache": cache_tag},
+                    )
+                    return
+
+                total_len = len(data)
+                range_header = self.headers.get("Range")
+                start = 0
+                end = total_len - 1
+                resp_status = HTTPStatus.OK
+
+                if range_header and range_header.startswith("bytes="):
+                    try:
+                        spec = range_header[6:].split(",", 1)[0].strip()
+                        parts = spec.split("-", 1)
+                        if parts[0]:
+                            start = int(parts[0])
+                            if parts[1]:
+                                end = min(int(parts[1]), total_len - 1)
+                        elif parts[1]:
+                            start = max(0, total_len - int(parts[1]))
+                        if 0 <= start <= end < total_len:
+                            resp_status = HTTPStatus.PARTIAL_CONTENT
+                        else:
+                            start, end = 0, total_len - 1
+                    except ValueError:
+                        start, end = 0, total_len - 1
+
+                chunk = data[start : end + 1] if resp_status == HTTPStatus.PARTIAL_CONTENT else data
+                extra: Dict[str, str] = {
+                    "Accept-Ranges": "bytes",
+                    "X-Forja-Cache": cache_tag,
+                }
+                if resp_status == HTTPStatus.PARTIAL_CONTENT:
+                    extra["Content-Range"] = f"bytes {start}-{end}/{total_len}"
+
+                self._send_bytes(resp_status, chunk, ctype, cache_control="no-store", extra_headers=extra)
 
             def _serve_direct_download(
                 self,
@@ -644,6 +751,19 @@ class ForjaAppServer:
                         self._send_json(HTTPStatus.OK, server_ref.config.get_all())
                         return
 
+                    if path == "/api/stream_cache/stats":
+                        self._send_json(HTTPStatus.OK, server_ref.stream_cache.get_stats())
+                        return
+
+                    if path == "/api/stream_cache/videos":
+                        raw_ids = q1("ids", "")
+                        ids = [x.strip() for x in raw_ids.split(",") if x.strip()]
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {"videos": server_ref.stream_cache.get_videos_status_map(ids)},
+                        )
+                        return
+
                     if path == "/api/menu":
                         lang = q1("lang", server_ref.config.get("catalog_lang", "ar"))
                         self._send_json(HTTPStatus.OK, {"categories": server_ref.api.get_menu(lang=lang)})
@@ -791,12 +911,14 @@ class ForjaAppServer:
 
                     if path == "/api/config":
                         updated = server_ref.config.update(data)
+                        server_ref.stream_cache.sync_root_if_changed()
                         logger.info(f"Config updated: {list(data.keys())}")
                         self._send_json(HTTPStatus.OK, updated)
                         return
 
                     if path == "/api/config/reset":
                         updated = server_ref.config.reset_advanced()
+                        server_ref.stream_cache.sync_root_if_changed()
                         logger.info("Advanced settings reset to recommended defaults")
                         self._send_json(HTTPStatus.OK, updated)
                         return
@@ -813,6 +935,40 @@ class ForjaAppServer:
                             self._send_json(HTTPStatus.OK, {"path": updated["download_dir"], "config": updated})
                         else:
                             self._send_json(HTTPStatus.OK, {"path": None})
+                        return
+
+                    if path == "/api/dialog/cache_folder":
+                        initial = str(server_ref.config.get("stream_cache_dir", ""))
+                        chosen_cache: Optional[str] = None
+                        if server_ref.folder_picker:
+                            chosen_cache = server_ref.folder_picker(initial)
+                        else:
+                            chosen_cache = _fallback_folder_dialog(initial)
+                        if chosen_cache:
+                            updated = server_ref.config.update({"stream_cache_dir": chosen_cache})
+                            server_ref.stream_cache.sync_root_if_changed()
+                            self._send_json(
+                                HTTPStatus.OK,
+                                {
+                                    "path": updated["stream_cache_dir"],
+                                    "config": updated,
+                                    "stats": server_ref.stream_cache.get_stats(),
+                                },
+                            )
+                        else:
+                            self._send_json(HTTPStatus.OK, {"path": None})
+                        return
+
+                    if path == "/api/stream_cache/clear":
+                        freed = server_ref.stream_cache.clear_all()
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {
+                                "ok": True,
+                                "freed_bytes": freed,
+                                "stats": server_ref.stream_cache.get_stats(),
+                            },
+                        )
                         return
 
                     if path == "/api/downloads":
@@ -918,6 +1074,7 @@ class ForjaAppServer:
     def stop(self) -> None:
         logger.info("ForjaAppServer shutting down...")
         self._shutdown_event.set()
+        self.stream_cache.shutdown()
         self.downloads.shutdown()
         try:
             self.httpd.shutdown()

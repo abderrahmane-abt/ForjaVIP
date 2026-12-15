@@ -54,6 +54,10 @@ The Windows `.exe` release is **100% standalone with FFmpeg bundled inside** —
   - Parallel segment downloader (2–16 workers) with **no `yt-dlp` required**.
   - Lossless MP4 remuxing via FFmpeg (`-f hls -c copy -movflags +faststart`) with **0.00 ms A/V drift**.
   - Batch whole-season queueing, Pause/Resume (skips finished chunks), crash recovery, automatic folder organization, and VTT → `.srt` subtitle downloading/embedding (`AR`, `FR`, `EN`, `TZM`).
+- **Smart Local Watch Cache & Slow Wi-Fi Mode (New in v2.1):**
+  - **Save Watched Parts Locally:** Toggleable in Settings — saves watched HLS segments on disk using token-free keys so rewatching an episode days or weeks later plays saved parts instantaneously from disk (even completely offline) and seamlessly pulls only unwatched parts from the internet.
+  - Full control over **Cache Folder** (native Browse picker), **Max Storage Cap** (e.g. `10 GB`, automatically stops saving once reached, plus optional LRU auto-eviction in Advanced Settings), live usage bar, and 1-click **Clear Watch Cache**.
+  - **Slow Wi-Fi Mode (Anti-Buffering):** 1-click toggle inside Settings and directly in the Cinema Player — fast-start quality, deep 3–5 min buffer cushion, 3-worker parallel look-ahead segment prefetching, automatic BunnyCDN `403` token renewal mid-playback, and automatic fatal error recovery.
 - **Neon Violet VIP Theme, Trilingual & RTL:**
   - Supports **Arabic** (default with full RTL), **French**, and **English**.
   - Cast & Crew portrait gallery, local disk cover cache for slow Wi-Fi connections, and smart Darija transliteration search.

@@ -128,6 +128,32 @@ const I18N = {
     reset_defaults: "Réinitialiser par défaut",
     reset_defaults_hint: "Restaurer les paramètres recommandés en toute sécurité",
     toast_reset_done: "Paramètres avancés réinitialisés",
+    settings_watch_cache: "Cache de lecture & Wi-Fi lent",
+    slow_wifi_mode: "Mode Wi-Fi lent (Anti-coupures)",
+    slow_wifi_mode_hint: "Démarrage rapide, tampon profond 3–5 min, préchargement parallèle et reconnexion auto",
+    stream_cache_enabled: "Enregistrer localement les vidéos regardées",
+    stream_cache_enabled_hint: "Rejoue instantanément les parties déjà vues depuis le disque (même hors ligne) et charge le reste par Internet",
+    stream_cache_dir: "Dossier du cache de lecture",
+    stream_cache_dir_hint: "Emplacement où stocker les segments regardés",
+    stream_cache_limit: "Limite maximale du cache",
+    stream_cache_limit_hint: "Arrête d'enregistrer de nouveaux segments dès que cette taille est atteinte",
+    stream_cache_policy: "Quand la limite du cache est atteinte",
+    stream_cache_policy_hint: "Choisissez d'arrêter l'enregistrement ou de supprimer les plus anciens",
+    policy_stop: "Arrêter l'enregistrement (garder les vidéos vues)",
+    policy_auto_evict: "Supprimer les plus anciennes automatiquement (LRU)",
+    clear_stream_cache: "Vider le cache de lecture",
+    clear_stream_cache_hint: "Supprimer tous les segments regardés enregistrés sur le disque",
+    cache_limit_reached: "Limite atteinte — enregistrement en pause",
+    cache_videos_label: "vidéos",
+    cache_segments_label: "segments",
+    toast_stream_cache_cleared: "Cache de lecture vidé",
+    toast_slow_wifi_on: "Mode Wi-Fi lent activé — tampon 3 min + préchargement actif",
+    toast_slow_wifi_off: "Mode Wi-Fi lent désactivé",
+    toast_playing_cached: "Lecture depuis le cache local",
+    player_slow_wifi: "Wi-Fi lent",
+    player_reconnecting: "Reconnexion...",
+    cached_full_badge: "En cache",
+    cached_part_badge: "Cache",
   },
   ar: {
     nav_home: "الرئيسية",
@@ -254,6 +280,32 @@ const I18N = {
     reset_defaults: "استعادة الإعدادات الموصى بها",
     reset_defaults_hint: "إرجاع الخيارات المتقدمة إلى القيم الافتراضية الآمنة",
     toast_reset_done: "تمت استعادة الإعدادات الموصى بها",
+    settings_watch_cache: "تخزين المشاهدة والإنترنت البطيء",
+    slow_wifi_mode: "وضع الإنترنت البطيء (بدون تقطيع)",
+    slow_wifi_mode_hint: "تشغيل سريع، تخزين مسبق لـ 3 إلى 5 دقائق، تحميل متوازي للمقاطع التالية وإعادة اتصال تلقائية",
+    stream_cache_enabled: "حفظ الفيديوهات والمقاطع المُشاهدة محلياً",
+    stream_cache_enabled_hint: "يعيد تشغيل الأجزاء التي شاهدتها سابقاً فوراً من جهازك (حتى بدون إنترنت) ويحمل الأجزاء الجديدة فقط من الإنترنت",
+    stream_cache_dir: "مجلد حفظ ذاكرة المشاهدة",
+    stream_cache_dir_hint: "المكان الذي تُحفظ فيه مقاطع الفيديوهات المُشاهدة",
+    stream_cache_limit: "الحد الأقصى للتخزين",
+    stream_cache_limit_hint: "يتوقف التطبيق عن حفظ مقاطع جديدة تلقائياً عند الوصول لهذا الحجم",
+    stream_cache_policy: "عند امتلاء مساحة التخزين",
+    stream_cache_policy_hint: "اختر إيقاف الحفظ أو حذف أقدم الفيديوهات تلقائياً",
+    policy_stop: "إيقاف الحفظ الجديد (الاحتفاظ بما تم حفظه)",
+    policy_auto_evict: "حذف أقدم الفيديوهات تلقائياً لإفساح المساحة",
+    clear_stream_cache: "مسح ذاكرة المشاهدة",
+    clear_stream_cache_hint: "حذف جميع مقاطع المشاهدة المحفوظة من القرص",
+    cache_limit_reached: "تم بلوغ الحد الأقصى — توقف الحفظ الجديد",
+    cache_videos_label: "فيديو",
+    cache_segments_label: "مقطع",
+    toast_stream_cache_cleared: "تم مسح ذاكرة المشاهدة بنجاح",
+    toast_slow_wifi_on: "تم تفعيل وضع الإنترنت البطيء — تخزين مسبق 3 دقائق",
+    toast_slow_wifi_off: "تم إيقاف وضع الإنترنت البطيء",
+    toast_playing_cached: "تشغيل سريع من الذاكرة المحلية",
+    player_slow_wifi: "واي فاي بطيء",
+    player_reconnecting: "جاري إعادة الاتصال...",
+    cached_full_badge: "محفوظ بالكامل",
+    cached_part_badge: "محفوظ",
   },
   en: {
     nav_home: "Home",
@@ -380,6 +432,32 @@ const I18N = {
     reset_defaults: "Reset to Recommended",
     reset_defaults_hint: "Safely restore default performance and subtitle settings",
     toast_reset_done: "Advanced settings restored to defaults",
+    settings_watch_cache: "Watch Cache & Slow Wi-Fi",
+    slow_wifi_mode: "Slow Wi-Fi Mode (Anti-Buffering)",
+    slow_wifi_mode_hint: "Fast-start quality, deep 3–5 min buffer cushion, parallel look-ahead prefetching & auto-reconnect",
+    stream_cache_enabled: "Save watched videos locally (Watch Cache)",
+    stream_cache_enabled_hint: "Replays previously watched parts instantly from disk (even offline) and only fetches unwatched parts from the internet",
+    stream_cache_dir: "Watch Cache Folder",
+    stream_cache_dir_hint: "Where cached watched video segments are saved",
+    stream_cache_limit: "Storage Limit",
+    stream_cache_limit_hint: "Stops saving new segments once this limit is reached",
+    stream_cache_policy: "When storage limit is reached",
+    stream_cache_policy_hint: "Choose whether to stop saving or auto-delete oldest watched videos",
+    policy_stop: "Stop saving new parts (keep watched)",
+    policy_auto_evict: "Auto-delete oldest watched videos (LRU)",
+    clear_stream_cache: "Clear Watch Cache",
+    clear_stream_cache_hint: "Delete all locally saved watched segments from disk",
+    cache_limit_reached: "Limit reached — saving paused",
+    cache_videos_label: "videos",
+    cache_segments_label: "segments",
+    toast_stream_cache_cleared: "Watch cache cleared",
+    toast_slow_wifi_on: "Slow Wi-Fi Mode ON — 3 min buffer & prefetch active",
+    toast_slow_wifi_off: "Slow Wi-Fi Mode OFF",
+    toast_playing_cached: "Playing saved parts from Watch Cache",
+    player_slow_wifi: "Slow Wi-Fi",
+    player_reconnecting: "Reconnecting...",
+    cached_full_badge: "Cached",
+    cached_part_badge: "Cached",
   },
 };
 
@@ -415,8 +493,21 @@ const ICON_SIZE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const ICON_SUB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="12" x2="12" y2="12"/><line x1="15" y1="12" x2="18" y2="12"/><line x1="6" y1="15" x2="10" y2="15"/><line x1="13" y1="15" x2="18" y2="15"/></svg>`;
 
 const state = {
-  config: { ui_lang: "ar", catalog_lang: "ar", default_quality: "best", subtitle_lang: "none", use_image_proxy: true },
-  health: { mode: "desktop", ffmpeg_available: true, version: "2.0.0", log_path: "" },
+  config: {
+    ui_lang: "ar",
+    catalog_lang: "ar",
+    default_quality: "best",
+    subtitle_lang: "none",
+    use_image_proxy: true,
+    stream_cache_enabled: false,
+    stream_cache_dir: "",
+    stream_cache_max_gb: 10,
+    stream_cache_policy: "stop",
+    slow_wifi_mode: false,
+  },
+  health: { mode: "desktop", ffmpeg_available: true, version: "2.1.0", log_path: "" },
+  streamCacheStats: null,
+  detailCacheMap: {},
   menu: [],
   view: "home",
   navToken: 0,
@@ -449,6 +540,10 @@ const state = {
   playerOpen: false,
   hls: null,
   playerIdleTimer: null,
+  playerRecoverTimer: null,
+  playerRecoveryAttempts: 0,
+  playerLastCacheTag: "",
+  playerCurrentVideoId: "",
   playerPlaylist: [],
   playerPlaylistIdx: -1,
   playerMode: "hls", // "hls" | "offline"
@@ -1339,6 +1434,36 @@ function buildSeasonPlaylist(detail, season) {
   }));
 }
 
+function renderCachePillHtml(videoId) {
+  const st = state.detailCacheMap && state.detailCacheMap[String(videoId)];
+  if (!st || !st.cached_segments || st.percent <= 0) return "";
+  const isFull = st.percent >= 95;
+  const label = isFull ? `✓ ${t("cached_full_badge")}` : `${t("cached_part_badge")} ${st.percent}%`;
+  return `<span class="ep-cache-pill ${isFull ? "full" : ""}">${esc(label)}</span>`;
+}
+
+async function refreshDetailCacheBadges() {
+  if (isWebMode() || state.view !== "detail" || !state.detailData) return;
+  const d = state.detailData;
+  const ids = [];
+  if (d.movie && d.movie.id) ids.push(String(d.movie.id));
+  const curSeason = d.seasons && d.seasons[state.detailSeasonIdx];
+  if (curSeason && curSeason.episodes) {
+    curSeason.episodes.forEach((ep) => {
+      if (ep.id) ids.push(String(ep.id));
+    });
+  }
+  if (!ids.length) return;
+  try {
+    const res = await api(`/api/stream_cache/videos?ids=${encodeURIComponent(ids.join(","))}`);
+    if (state.view !== "detail" || !state.detailData || state.detailData.slug !== d.slug) return;
+    state.detailCacheMap = res.videos || {};
+    document.querySelectorAll("[data-cache-slot]").forEach((slot) => {
+      slot.innerHTML = renderCachePillHtml(slot.dataset.cacheSlot);
+    });
+  } catch (_e) {}
+}
+
 function renderDetailView() {
   const d = state.detailData;
   if (!d) return;
@@ -1381,6 +1506,7 @@ function renderDetailView() {
             ${(d.genres || []).map((g) => `<span class="meta-pill">${esc(g)}</span>`).join("")}
             <span class="meta-pill accent hidden" id="streamInspectBadge"></span>
             ${!d.is_series && d.movie && isVideoCompleted(d.movie.id) ? `<span class="meta-pill green">✓ ${esc(t("downloaded_badge"))}</span>` : ""}
+            ${!d.is_series && d.movie && !isWebMode() ? `<span data-cache-slot="${esc(d.movie.id)}">${renderCachePillHtml(d.movie.id)}</span>` : ""}
           </div>
           ${d.description ? `<p class="detail-desc" dir="auto">${esc(d.description)}</p>` : ""}
           ${
@@ -1540,6 +1666,7 @@ function renderDetailView() {
                           <span>S${String(ep.season_number).padStart(2, "0")}E${String(ep.episode_number).padStart(2, "0")}</span>
                           ${ep.duration ? `<span>• ${esc(formatDuration(ep.duration))}</span>` : ""}
                           ${done ? `<span class="ep-done-pill">✓ ${esc(t("downloaded_badge"))}</span>` : ""}
+                          ${!isWebMode() ? `<span data-cache-slot="${esc(ep.id)}">${renderCachePillHtml(ep.id)}</span>` : ""}
                         </div>
                       </div>
                       <div class="ep-actions">
@@ -1722,6 +1849,7 @@ function renderDetailView() {
 
   if (state.detailStreamInfo) updateQualityAndSubSelectors();
   updateBatchDock();
+  refreshDetailCacheBadges();
 }
 
 function updateEpisodeSelectionUI() {
@@ -2218,6 +2346,40 @@ function updateDownloadCardInPlace(task) {
 
 /* --- Settings View --- */
 
+function renderStreamCacheUsageHtml(stats) {
+  const s = stats || {
+    used_bytes: 0,
+    max_gb: Number(state.config.stream_cache_max_gb || 10),
+    percent: 0,
+    limit_reached: false,
+    videos_cached: 0,
+    segment_count: 0,
+  };
+  const usedLabel = s.used_bytes >= 1024 ** 3 ? `${(s.used_bytes / 1024 ** 3).toFixed(2)} GB` : formatBytes(s.used_bytes);
+  const pct = Math.max(0, Math.min(100, Number(s.percent || 0)));
+  return `
+    <div class="cache-usage-top">
+      <div class="cache-usage-numbers">
+        <span>${esc(usedLabel)} / ${esc(s.max_gb)} GB (${pct.toFixed(1)}%)</span>
+        ${s.limit_reached ? `<span class="cache-limit-pill">${esc(t("cache_limit_reached"))}</span>` : ""}
+      </div>
+      <div class="cache-usage-meta">${s.videos_cached || 0} ${esc(t("cache_videos_label"))} · ${s.segment_count || 0} ${esc(t("cache_segments_label"))}</div>
+    </div>
+    <div class="cache-usage-track">
+      <div class="cache-usage-fill ${pct >= 90 ? "near-full" : ""}" style="width:${pct}%"></div>
+    </div>
+  `;
+}
+
+async function refreshStreamCacheStats() {
+  if (isWebMode()) return;
+  try {
+    state.streamCacheStats = await api("/api/stream_cache/stats");
+    const box = document.getElementById("streamCacheUsageBox");
+    if (box) box.innerHTML = renderStreamCacheUsageHtml(state.streamCacheStats);
+  } catch (_e) {}
+}
+
 function openSettings() {
   ++state.navToken;
   stopHeroAutoplay();
@@ -2227,6 +2389,7 @@ function openSettings() {
   state.advancedSettings = false;
   updateActiveNav();
   renderSettingsView();
+  refreshStreamCacheStats();
 }
 
 function renderSettingsView() {
@@ -2253,12 +2416,23 @@ function renderSettingsView() {
     { value: "ar", label: "العربية" },
     { value: "fr", label: "Français" },
   ];
+  const cacheLimitValues = [2, 5, 10, 20, 50, 100];
+  const curLimitGb = Number(c.stream_cache_max_gb || 10);
+  if (!cacheLimitValues.includes(curLimitGb) && curLimitGb >= 0.5) {
+    cacheLimitValues.push(curLimitGb);
+    cacheLimitValues.sort((a, b) => a - b);
+  }
+  const cacheLimitOpts = cacheLimitValues.map((gb) => ({ value: String(gb), label: `${gb} GB` }));
+  const cachePolicyOpts = [
+    { value: "stop", label: t("policy_stop") },
+    { value: "auto_evict", label: t("policy_auto_evict") },
+  ];
 
   main.innerHTML = `
     <div class="page-header">
       <div class="page-title-group">
         <h1 class="page-title">${esc(t("settings_title"))}</h1>
-        <span class="count-pill">v${esc(state.health.version || "2.0.0")}</span>
+        <span class="count-pill">v${esc(state.health.version || "2.1.0")}</span>
       </div>
     </div>
 
@@ -2321,6 +2495,56 @@ function renderSettingsView() {
         </div>
       </div>
 
+      <!-- Watch Cache & Slow Wi-Fi Card (Always visible & beginner-friendly) -->
+      <div class="settings-card">
+        <h3>${esc(t("settings_watch_cache"))}</h3>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">${esc(t("slow_wifi_mode"))}</div>
+            <div class="setting-hint">${esc(t("slow_wifi_mode_hint"))}</div>
+          </div>
+          <input type="checkbox" id="cfgSlowWifiMode" class="toggle" ${c.slow_wifi_mode ? "checked" : ""} />
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">${esc(t("stream_cache_enabled"))}</div>
+            <div class="setting-hint">${esc(t("stream_cache_enabled_hint"))}</div>
+          </div>
+          <input type="checkbox" id="cfgStreamCacheEnabled" class="toggle" ${c.stream_cache_enabled ? "checked" : ""} />
+        </div>
+
+        <div class="cache-subsettings ${c.stream_cache_enabled ? "" : "dimmed"}" id="cacheSubsettings">
+          <div class="cache-usage-box" id="streamCacheUsageBox">
+            ${renderStreamCacheUsageHtml(state.streamCacheStats)}
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">${esc(t("stream_cache_dir"))}</div>
+              <div class="setting-hint">${esc(t("stream_cache_dir_hint"))}</div>
+            </div>
+            <div class="path-picker">
+              <input type="text" id="cfgStreamCacheDir" class="text-input" value="${esc(c.stream_cache_dir || "")}" />
+              <button class="btn btn-secondary btn-sm" id="cfgBrowseCacheBtn">${esc(t("browse"))}</button>
+              <button class="btn btn-ghost btn-sm" id="cfgOpenCacheDirBtn">${esc(t("reveal_folder"))}</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">${esc(t("stream_cache_limit"))}</div>
+              <div class="setting-hint">${esc(t("stream_cache_limit_hint"))}</div>
+            </div>
+            ${fselectHtml("cfgStreamCacheMaxGb", cacheLimitOpts, String(curLimitGb))}
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">${esc(t("clear_stream_cache"))}</div>
+              <div class="setting-hint">${esc(t("clear_stream_cache_hint"))}</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="cfgClearStreamCacheBtn">${esc(t("clear_stream_cache"))}</button>
+          </div>
+        </div>
+      </div>
+
       ${
         adv
           ? `
@@ -2360,6 +2584,13 @@ function renderSettingsView() {
       <!-- Advanced Settings: Performance, Cache & Diagnostics -->
       <div class="settings-card advanced-card">
         <h3><span>${esc(t("settings_perf"))}</span> <span class="advanced-tag">${esc(t("advanced_tag"))}</span></h3>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">${esc(t("stream_cache_policy"))}</div>
+            <div class="setting-hint">${esc(t("stream_cache_policy_hint"))}</div>
+          </div>
+          ${fselectHtml("cfgStreamCachePolicy", cachePolicyOpts, c.stream_cache_policy || "stop")}
+        </div>
         <div class="setting-row">
           <div class="setting-info">
             <div class="setting-title">${esc(t("segment_workers"))} (<span id="workersVal">${c.segment_workers || 8}</span>)</div>
@@ -2404,7 +2635,7 @@ function renderSettingsView() {
         <h3>${esc(t("settings_about"))}</h3>
         <div class="about-banner">
           <div class="setting-info">
-            <div class="setting-title">Forja Desktop v${esc(state.health.version || "2.0.0")}</div>
+            <div class="setting-title">Forja Desktop v${esc(state.health.version || "2.1.0")}</div>
             <div class="setting-hint">${esc(t("about_engine"))}: ${esc(state.health.ffmpeg_available ? t("about_engine_ok") : t("about_engine_missing"))}</div>
             ${adv && state.health.log_path ? `<div class="setting-hint" style="margin-top:4px;word-break:break-all;">Log: ${esc(state.health.log_path)}</div>` : ""}
           </div>
@@ -2451,11 +2682,61 @@ function renderSettingsView() {
   bindFSelect("cfgDefaultQuality", (val) => savePatch({ default_quality: val }));
   bindFSelect("cfgCatalogLang", (val) => savePatch({ catalog_lang: val }, true));
 
+  // Watch Cache & Slow Wi-Fi controls
+  document.getElementById("cfgSlowWifiMode").addEventListener("change", (e) => {
+    savePatch({ slow_wifi_mode: e.target.checked }).then(() => refreshStreamCacheStats());
+  });
+  document.getElementById("cfgStreamCacheEnabled").addEventListener("change", (e) => {
+    const enabled = e.target.checked;
+    const sub = document.getElementById("cacheSubsettings");
+    if (sub) sub.classList.toggle("dimmed", !enabled);
+    savePatch({ stream_cache_enabled: enabled }).then(() => refreshStreamCacheStats());
+  });
+  document.getElementById("cfgBrowseCacheBtn").addEventListener("click", async () => {
+    const res = await api("/api/dialog/cache_folder", { method: "POST" });
+    if (res.path) {
+      state.config = res.config;
+      document.getElementById("cfgStreamCacheDir").value = res.path;
+      if (res.stats) {
+        state.streamCacheStats = res.stats;
+        const box = document.getElementById("streamCacheUsageBox");
+        if (box) box.innerHTML = renderStreamCacheUsageHtml(res.stats);
+      }
+      showToast(t("toast_saved"), "success");
+    }
+  });
+  document.getElementById("cfgStreamCacheDir").addEventListener("change", (e) => {
+    savePatch({ stream_cache_dir: e.target.value }).then(() => refreshStreamCacheStats());
+  });
+  document.getElementById("cfgOpenCacheDirBtn").addEventListener("click", () => {
+    api("/api/open", { method: "POST", body: JSON.stringify({ path: state.config.stream_cache_dir }) });
+  });
+  bindFSelect("cfgStreamCacheMaxGb", (val) => {
+    savePatch({ stream_cache_max_gb: Number(val) }).then(() => refreshStreamCacheStats());
+  });
+  document.getElementById("cfgClearStreamCacheBtn").addEventListener("click", async () => {
+    try {
+      const res = await api("/api/stream_cache/clear", { method: "POST" });
+      if (res.stats) {
+        state.streamCacheStats = res.stats;
+        const box = document.getElementById("streamCacheUsageBox");
+        if (box) box.innerHTML = renderStreamCacheUsageHtml(res.stats);
+      }
+      state.detailCacheMap = {};
+      showToast(t("toast_stream_cache_cleared"), "success");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
   if (adv) {
     document.getElementById("cfgOrganizeShow").addEventListener("change", (e) => savePatch({ organize_by_show: e.target.checked }));
     bindFSelect("cfgSubLang", (val) => savePatch({ subtitle_lang: val }));
     document.getElementById("cfgEmbedSubs").addEventListener("change", (e) => savePatch({ embed_subtitles: e.target.checked }));
     document.getElementById("cfgSaveSrt").addEventListener("change", (e) => savePatch({ save_subtitle_file: e.target.checked }));
+    bindFSelect("cfgStreamCachePolicy", (val) => {
+      savePatch({ stream_cache_policy: val }).then(() => refreshStreamCacheStats());
+    });
     document.getElementById("cfgImageProxy").addEventListener("change", (e) => savePatch({ use_image_proxy: e.target.checked }));
     const workersRange = document.getElementById("cfgWorkers");
     workersRange.addEventListener("input", () => { document.getElementById("workersVal").textContent = workersRange.value; });
@@ -2523,6 +2804,10 @@ function updatePlayerVolumeIcons() {
 
 function tearDownPlayerMedia() {
   const video = document.getElementById("cinemaVideo");
+  clearTimeout(state.playerRecoverTimer);
+  state.playerRecoverTimer = null;
+  state.playerRecoveryAttempts = 0;
+  state.playerLastCacheTag = "";
   if (state.hls) {
     state.hls.destroy();
     state.hls = null;
@@ -2533,6 +2818,71 @@ function tearDownPlayerMedia() {
     video.querySelectorAll("track").forEach((tr) => tr.remove());
     video.load();
   }
+}
+
+function getBufferedAheadSeconds(video) {
+  if (!video || !video.buffered || video.buffered.length === 0) return 0;
+  const cur = video.currentTime || 0;
+  for (let i = 0; i < video.buffered.length; i++) {
+    const start = video.buffered.start(i);
+    const end = video.buffered.end(i);
+    if (cur >= start - 0.5 && cur <= end + 0.5) {
+      return Math.max(0, Math.round(end - cur));
+    }
+  }
+  return 0;
+}
+
+function updatePlayerSlowWifiButton() {
+  const btn = document.getElementById("playerSlowWifiBtn");
+  const lbl = document.getElementById("playerSlowWifiLabel");
+  if (!btn) return;
+  if (state.playerMode !== "hls") {
+    btn.classList.add("hidden");
+    return;
+  }
+  btn.classList.remove("hidden");
+  const active = Boolean(state.config.slow_wifi_mode);
+  btn.classList.toggle("active", active);
+  if (lbl) lbl.textContent = `${t("player_slow_wifi")}${active ? " · ON" : ""}`;
+}
+
+function updatePlayerBufferPill(overrideText = null, overrideClass = null) {
+  const pill = document.getElementById("playerCachePill");
+  const video = document.getElementById("cinemaVideo");
+  if (!pill) return;
+  if (state.playerMode !== "hls") {
+    pill.classList.add("hidden");
+    return;
+  }
+  pill.classList.remove("hidden", "is-cache", "is-limit", "is-recovering");
+  if (overrideText) {
+    pill.textContent = overrideText;
+    if (overrideClass) pill.classList.add(overrideClass);
+    return;
+  }
+  const ahead = getBufferedAheadSeconds(video);
+  const tag = String(state.playerLastCacheTag || "").toUpperCase();
+  if (tag.startsWith("HIT-DISK") || tag.startsWith("HIT-RAM") || tag.startsWith("HIT-COALESCED")) {
+    pill.textContent = `CACHE · ${ahead}s`;
+    pill.classList.add("is-cache");
+  } else if (tag === "MISS-LIMIT_REACHED") {
+    pill.textContent = `CAP · ${ahead}s`;
+    pill.classList.add("is-limit");
+  } else {
+    pill.textContent = `BUF · ${ahead}s`;
+  }
+}
+
+function applySlowWifiRuntimeToHls() {
+  if (!state.hls) return;
+  const slow = Boolean(state.config.slow_wifi_mode);
+  state.hls.config.maxBufferLength = slow ? 180 : 60;
+  state.hls.config.maxMaxBufferLength = slow ? 300 : 120;
+  state.hls.config.backBufferLength = slow ? 120 : 60;
+  state.hls.config.maxBufferSize = slow ? 180 * 1000 * 1000 : 80 * 1000 * 1000;
+  state.hls.config.abrBandWidthFactor = slow ? 0.65 : 0.85;
+  state.hls.config.abrBandWidthUpFactor = slow ? 0.55 : 0.7;
 }
 
 function populateHlsQualityMenu() {
@@ -2648,7 +2998,7 @@ function playNextInPlaylist() {
   }
 }
 
-function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", playlist = [], playlistIndex = -1 }) {
+async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", playlist = [], playlistIndex = -1 }) {
   const modal = document.getElementById("playerModal");
   const video = document.getElementById("cinemaVideo");
   const spinner = document.getElementById("playerSpinner");
@@ -2656,6 +3006,7 @@ function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", 
   tearDownPlayerMedia();
   state.playerOpen = true;
   state.playerMode = "hls";
+  state.playerCurrentVideoId = String(videoId || "");
   state.playerPlaylist = playlist || [];
   state.playerPlaylistIdx = playlistIndex;
 
@@ -2670,31 +3021,106 @@ function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", 
   document.getElementById("playerTimeCur").textContent = "00:00";
   document.getElementById("playerTimeDur").textContent = "00:00";
   updateNextEpisodeButton();
+  updatePlayerSlowWifiButton();
+  updatePlayerBufferPill();
 
   modal.classList.remove("hidden");
   spinner.classList.remove("hidden");
   resetPlayerIdle();
+
+  // Check if this episode already has saved Watch Cache parts (and at what resolution)
+  let preferredHeight = 0;
+  let cachedPercent = 0;
+  if (!isWebMode() && videoId && videoId !== "trailer") {
+    try {
+      const stRes = await api(`/api/stream_cache/videos?ids=${encodeURIComponent(String(videoId))}`);
+      const info = stRes.videos && stRes.videos[String(videoId)];
+      if (info && info.cached_segments > 0) {
+        preferredHeight = Number(info.preferred_height || 0);
+        cachedPercent = Number(info.percent || 0);
+      }
+    } catch (_e) {}
+  }
+
+  // Guard against user closing player while local status lookup was in flight
+  if (!state.playerOpen) return;
 
   const qs = new URLSearchParams();
   if (videoId) qs.set("video_id", String(videoId));
   if (streamUrl) qs.set("stream_url", streamUrl);
   const masterUrl = `${API_BASE}/api/hls/master?${qs.toString()}`;
 
-  logUI("info", `Starting HLS playback: ${showTitle} - ${epTitle}`, { videoId });
+  const slow = Boolean(state.config.slow_wifi_mode);
+  logUI("info", `Starting HLS playback: ${showTitle} - ${epTitle}`, {
+    videoId,
+    slow_wifi: slow,
+    cached_pct: cachedPercent,
+    preferred_height: preferredHeight,
+  });
 
   if (window.Hls && window.Hls.isSupported()) {
     const hls = new window.Hls({
-      maxBufferLength: 30,
-      maxMaxBufferLength: 60,
       enableWorker: true,
+      lowLatencyMode: false,
+      maxBufferLength: slow ? 180 : 60,
+      maxMaxBufferLength: slow ? 300 : 120,
+      maxBufferSize: slow ? 180 * 1000 * 1000 : 80 * 1000 * 1000,
+      maxBufferHole: 0.8,
+      backBufferLength: slow ? 120 : 60,
+      startLevel: slow && !preferredHeight ? 0 : -1,
+      abrEwmaDefaultEstimate: slow ? 250000 : 800000,
+      abrBandWidthFactor: slow ? 0.65 : 0.85,
+      abrBandWidthUpFactor: slow ? 0.55 : 0.7,
+      manifestLoadingTimeOut: 25000,
+      manifestLoadingMaxRetry: slow ? 8 : 5,
+      manifestLoadingRetryDelay: 1200,
+      levelLoadingTimeOut: 25000,
+      levelLoadingMaxRetry: slow ? 8 : 5,
+      levelLoadingRetryDelay: 1200,
+      fragLoadingTimeOut: slow ? 45000 : 30000,
+      fragLoadingMaxRetry: slow ? 15 : 10,
+      fragLoadingRetryDelay: 1200,
+      fragLoadingMaxRetryTimeout: 25000,
     });
     state.hls = hls;
     hls.loadSource(masterUrl);
     hls.attachMedia(video);
 
     hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      // If segments were previously watched & cached at a known resolution, match it for 100% disk hits!
+      if (preferredHeight > 0 && hls.levels && hls.levels.length) {
+        const matchIdx = hls.levels.findIndex((lvl) => Number(lvl.height) === preferredHeight);
+        if (matchIdx >= 0) {
+          hls.currentLevel = matchIdx;
+          document.getElementById("playerQualityBtn").textContent = `${preferredHeight}p`;
+          showToast(`${t("toast_playing_cached")} (${preferredHeight}p · ${cachedPercent}%)`, "success");
+        }
+      } else if (slow && hls.levels && hls.levels.length) {
+        // On Slow Wi-Fi without cached parts, start at lowest level (fast start, minimal stalls)
+        const sortedAsc = hls.levels
+          .map((lvl, idx) => ({ h: lvl.height || 0, idx }))
+          .sort((a, b) => a.h - b.h);
+        if (sortedAsc.length) {
+          hls.startLevel = sortedAsc[0].idx;
+        }
+      }
       populateHlsQualityMenu();
       video.play().catch(() => {});
+    });
+
+    hls.on(window.Hls.Events.FRAG_LOADED, (_ev, data) => {
+      state.playerRecoveryAttempts = 0;
+      let cacheHdr = "";
+      try {
+        const nd = data && data.networkDetails;
+        if (nd && typeof nd.getResponseHeader === "function") {
+          cacheHdr = nd.getResponseHeader("X-Forja-Cache") || "";
+        }
+      } catch (_e) {}
+      if (cacheHdr) {
+        state.playerLastCacheTag = cacheHdr;
+      }
+      updatePlayerBufferPill();
     });
 
     hls.on(window.Hls.Events.SUBTITLE_TRACKS_UPDATED, () => {
@@ -2716,11 +3142,36 @@ function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", 
     });
 
     hls.on(window.Hls.Events.ERROR, (_ev, data) => {
-      if (data.fatal) {
-        spinner.classList.add("hidden");
-        logUI("error", "HLS fatal error", { type: data.type, details: data.details });
-        showToast(t("toast_stream_error"), "error");
+      if (!data.fatal) return;
+      logUI("warn", "HLS fatal error — attempting auto-recovery", {
+        type: data.type,
+        details: data.details,
+        attempt: state.playerRecoveryAttempts + 1,
+      });
+
+      if (data.type === window.Hls.ErrorTypes.NETWORK_ERROR && state.playerRecoveryAttempts < 6) {
+        state.playerRecoveryAttempts += 1;
+        spinner.classList.remove("hidden");
+        updatePlayerBufferPill(t("player_reconnecting"), "is-recovering");
+        const delayMs = Math.min(8000, 1200 * state.playerRecoveryAttempts);
+        clearTimeout(state.playerRecoverTimer);
+        state.playerRecoverTimer = setTimeout(() => {
+          if (state.hls === hls && state.playerOpen) {
+            hls.startLoad();
+          }
+        }, delayMs);
+        return;
       }
+
+      if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && state.playerRecoveryAttempts < 3) {
+        state.playerRecoveryAttempts += 1;
+        hls.recoverMediaError();
+        return;
+      }
+
+      spinner.classList.add("hidden");
+      logUI("error", "HLS unrecoverable fatal error", { type: data.type, details: data.details });
+      showToast(t("toast_stream_error"), "error");
     });
   } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
     video.src = masterUrl;
@@ -2751,6 +3202,8 @@ function playOfflineItem(item) {
   document.getElementById("scrubberBuffered").style.width = "0%";
   document.getElementById("scrubberThumb").style.left = "0%";
   updateNextEpisodeButton();
+  updatePlayerSlowWifiButton();
+  updatePlayerBufferPill();
 
   // Attach any sidecar .srt tracks served as WebVTT
   const subs = item.subtitles || [];
@@ -2791,6 +3244,9 @@ function closePlayer() {
     document.exitFullscreen().catch(() => {});
   }
   document.getElementById("playerModal").classList.add("hidden");
+  if (state.view === "detail") {
+    refreshDetailCacheBadges();
+  }
 }
 
 function initCinemaPlayer() {
@@ -2803,6 +3259,27 @@ function initCinemaPlayer() {
   modal.addEventListener("click", () => closePlayerMenus());
 
   document.getElementById("playerCloseBtn").addEventListener("click", closePlayer);
+
+  const slowWifiBtn = document.getElementById("playerSlowWifiBtn");
+  if (slowWifiBtn) {
+    slowWifiBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const nextVal = !Boolean(state.config.slow_wifi_mode);
+      state.config.slow_wifi_mode = nextVal;
+      updatePlayerSlowWifiButton();
+      applySlowWifiRuntimeToHls();
+      showToast(t(nextVal ? "toast_slow_wifi_on" : "toast_slow_wifi_off"), nextVal ? "success" : "info");
+      if (!isWebMode()) {
+        try {
+          state.config = await api("/api/config", {
+            method: "POST",
+            body: JSON.stringify({ slow_wifi_mode: nextVal }),
+          });
+        } catch (_e) {}
+      }
+      resetPlayerIdle();
+    });
+  }
   document.getElementById("playerCenterPlay").addEventListener("click", () => {
     if (video.paused) video.play().catch(() => {});
     else video.pause();
@@ -2900,6 +3377,7 @@ function initCinemaPlayer() {
     const pct = dur > 0 ? (cur / dur) * 100 : 0;
     document.getElementById("scrubberFill").style.width = `${pct}%`;
     document.getElementById("scrubberThumb").style.left = `${pct}%`;
+    if (state.playerMode === "hls") updatePlayerBufferPill();
   });
 
   video.addEventListener("progress", () => {
@@ -2907,6 +3385,7 @@ function initCinemaPlayer() {
       const end = video.buffered.end(video.buffered.length - 1);
       document.getElementById("scrubberBuffered").style.width = `${Math.min(100, (end / video.duration) * 100)}%`;
     }
+    if (state.playerMode === "hls") updatePlayerBufferPill();
   });
 }
 

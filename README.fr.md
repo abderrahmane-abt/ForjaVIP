@@ -54,6 +54,10 @@ L'exécutable Windows (`.exe`) est **100 % autonome** avec **FFmpeg intégré** 
   - Téléchargement parallèle rapide (2 à 16 connexions) **sans `yt-dlp`**.
   - Remuxage MP4 sans perte via FFmpeg (`-f hls -c copy -movflags +faststart`) garantissant **0 ms de décalage audio/vidéo**.
   - Téléchargement par lots (saison entière), Pause/Reprise, récupération après coupure, classement automatique `Série/Saison 01/S01E01.mp4`, et sous-titres (`AR`, `FR`, `EN`, `TZM`) intégrés + `.srt`.
+- **Cache de lecture intelligent & Mode Wi-Fi lent (Nouveau v2.1) :**
+  - **Sauvegarde locale des parties regardées :** Lorsqu'activé dans les Paramètres, chaque segment HLS visionné est enregistré sur votre disque (indépendamment des jetons expirés). Si vous revoyez un épisode plus tard, les parties déjà vues démarrent instantanément depuis le disque (même hors ligne) et seules les parties non vues sont chargées depuis Internet.
+  - Choisissez librement le **dossier de cache** et une **limite de stockage** (ex. `10 Go`) au-delà de laquelle l'enregistrement s'arrête automatiquement (ou supprime les plus anciens en option avancée).
+  - **Mode Wi-Fi lent (Anti-coupures) :** Activable en 1 clic dans le lecteur — démarrage rapide en basse qualité, tampon profond de 3 à 5 min, préchargement parallèle des segments suivants, renouvellement auto des jetons `403` et reconnexion automatique.
 - **Interface VIP Néon Violet, trilingue & RTL :**
   - Disponible en **العربية** (par défaut avec RTL complet), **Français** et **English**.
   - Galerie photo du casting, cache local des affiches pour les connexions Wi-Fi lentes et recherche intelligente darija.
