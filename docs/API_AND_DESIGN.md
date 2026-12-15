@@ -12,8 +12,11 @@ ForjaDesktop/
 ├── cli.py                        # Headless CLI batch downloader (native zero-drift HLS engine)
 ├── build.py                      # Cross-platform PyInstaller single-file builder w/ bundled FFmpeg
 ├── Dockerfile                    # Docker image for FORJA_WEB_MODE=1 VPS hosting
-├── HOSTING.md                    # GitHub Pages + Oracle/AWS/Azure VPS deployment guide
-├── README.md                     # User & developer documentation
+├── docs/
+│   ├── API_AND_DESIGN.md         # Technical architecture & API reference
+│   └── HOSTING.md                # GitHub Pages + Oracle/AWS/Azure VPS deployment guide
+├── README.md                     # English user & developer documentation
+├── README.ar.md                  # Arabic user & developer documentation
 ├── LICENSE                       # MIT License
 ├── requirements.txt              # Runtime dependencies (requests, pywebview, rich)
 ├── requirements-build.txt        # + pyinstaller, imageio-ffmpeg
