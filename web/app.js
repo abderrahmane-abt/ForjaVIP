@@ -155,6 +155,7 @@ const I18N = {
     cached_full_badge: "En cache",
     cached_part_badge: "Cache",
     cached_completing_badge: "Finalisation",
+    cached_paused_watching: "En pause pendant la lecture",
     offline_mode_btn: "Hors ligne",
     offline_mode_active: "Mode hors ligne",
     offline_banner_msg: "Mode hors ligne — affichage de vos téléchargements MP4 et vidéos enregistrées automatiquement",
@@ -178,7 +179,7 @@ const I18N = {
     dl_filter_autosaved: "Auto-enregistrés",
     dl_autosaved_tag: "Auto-enregistré (Cache)",
     stream_cache_auto_complete: "Compléter automatiquement à partir de 85%",
-    stream_cache_auto_complete_hint: "Télécharge en douceur l'intro/outro manquantes dès que 85% est vu pour rendre la vidéo 100% hors ligne",
+    stream_cache_auto_complete_hint: "Télécharge l'intro/outro manquantes uniquement quand vous ne regardez pas (0 Ko/s pendant la lecture)",
     stream_cache_auto_pct: "Seuil de complétion automatique",
     stream_cache_auto_pct_hint: "Pourcentage regardé à partir duquel les parties restantes sont complétées automatiquement",
   },
@@ -334,6 +335,7 @@ const I18N = {
     cached_full_badge: "محفوظ بالكامل",
     cached_part_badge: "محفوظ",
     cached_completing_badge: "جاري الإكمال",
+    cached_paused_watching: "متوقف أثناء المشاهدة",
     offline_mode_btn: "بدون إنترنت",
     offline_mode_active: "وضع بدون إنترنت",
     offline_banner_msg: "وضع عدم الاتصال — يتم عرض الفيديوهات المحملة والمحفوظة تلقائياً فقط",
@@ -357,7 +359,7 @@ const I18N = {
     dl_filter_autosaved: "المحفوظ تلقائياً",
     dl_autosaved_tag: "محفوظ تلقائياً (ذاكرة المشاهدة)",
     stream_cache_auto_complete: "إكمال الحلقات تلقائياً عند تجاوز 85%",
-    stream_cache_auto_complete_hint: "يكمل تلقائياً المقدمة والنهاية المتبقية في الخلفية لتصبح الحلقة جاهزة 100% بدون إنترنت",
+    stream_cache_auto_complete_hint: "يكمل تلقائياً المقدمة والنهاية المتبقية فقط عند التوقف عن المشاهدة (لا يستهلك الإنترنت أثناء المشاهدة)",
     stream_cache_auto_pct: "نسبة الإكمال التلقائي",
     stream_cache_auto_pct_hint: "النسبة التي يبدأ عندها التطبيق إكمال الأجزاء المتبقية تلقائياً",
   },
@@ -513,6 +515,7 @@ const I18N = {
     cached_full_badge: "Cached",
     cached_part_badge: "Cached",
     cached_completing_badge: "Completing",
+    cached_paused_watching: "Paused while watching",
     offline_mode_btn: "Offline Mode",
     offline_mode_active: "Offline Mode",
     offline_banner_msg: "Offline Mode — showing your downloaded MP4s and auto-saved watch cache videos",
@@ -536,7 +539,7 @@ const I18N = {
     dl_filter_autosaved: "Auto-Saved",
     dl_autosaved_tag: "Auto-Saved (Watch Cache)",
     stream_cache_auto_complete: "Auto-complete videos above 85% watched",
-    stream_cache_auto_complete_hint: "Quietly fetches skipped intro/outro parts in the background so almost-finished episodes become 100% offline-ready",
+    stream_cache_auto_complete_hint: "Fetches skipped intro/outro parts ONLY when you stop watching (0 bandwidth used during playback)",
     stream_cache_auto_pct: "Auto-complete threshold",
     stream_cache_auto_pct_hint: "Percentage watched at which remaining intro/outro segments are auto-fetched",
   },
@@ -1578,7 +1581,8 @@ function renderCachePillHtml(videoId) {
   const st = state.detailCacheMap && state.detailCacheMap[String(videoId)];
   if (!st || !st.cached_segments || st.percent <= 0) return "";
   if (st.completing) {
-    return `<span class="ep-cache-pill completing">${esc(t("cached_completing_badge"))} ${st.percent}%...</span>`;
+    const lbl = st.completing.status === "paused_watching" ? t("cached_paused_watching") : `${t("cached_completing_badge")} ${st.percent}%...`;
+    return `<span class="ep-cache-pill completing">${esc(lbl)}</span>`;
   }
   const isFull = Boolean(st.offline_complete);
   const label = isFull ? `✓ ${t("cached_full_badge")}` : `${t("cached_part_badge")} ${st.percent}%`;
@@ -2317,7 +2321,7 @@ function renderLibraryView() {
                 const badgeText = !isCache
                   ? t("lib_offline_badge")
                   : isCompleting
-                    ? `${t("cached_completing_badge")} ${pct}%`
+                    ? (item.completing.status === "paused_watching" ? t("cached_paused_watching") : `${t("cached_completing_badge")} ${pct}%`)
                     : isComplete
                       ? `✓ ${t("autosaved_badge")}`
                       : `${t("cached_part_badge")} ${pct}%`;
@@ -2499,7 +2503,7 @@ function autoSavedCardHtml(item) {
   const thumb = imgSrc(item.thumb || "");
   const badgeClass = isCompleting ? "completing" : "autosaved";
   const badgeLabel = isCompleting
-    ? `${t("cached_completing_badge")} ${pct}%`
+    ? (item.completing.status === "paused_watching" ? t("cached_paused_watching") : `${t("cached_completing_badge")} ${pct}%`)
     : `✓ ${t("dl_autosaved_tag")}`;
 
   return `
@@ -3244,6 +3248,15 @@ function updatePlayerVolumeIcons() {
   document.getElementById("pIconMuted").classList.toggle("hidden", !muted);
 }
 
+function notifyPlaybackState(playing, videoId = "") {
+  if (isWebMode()) return;
+  fetch(`${API_BASE}/api/stream_cache/playback_state`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ playing: Boolean(playing), video_id: String(videoId || "") }),
+  }).catch(() => {});
+}
+
 function tearDownPlayerMedia() {
   const video = document.getElementById("cinemaVideo");
   clearTimeout(state.playerRecoverTimer);
@@ -3489,6 +3502,9 @@ async function playHlsStream({
   spinner.classList.remove("hidden");
   resetPlayerIdle();
 
+  // Immediately pause background >=85% auto-complete so 100% of Wi-Fi goes to active video playback!
+  notifyPlaybackState(true, videoId);
+
   // Persist rich offline metadata + cache episode thumbnail on disk in background
   if (!isWebMode() && !isWatchCache && videoId && videoId !== "trailer") {
     fetch(`${API_BASE}/api/stream_cache/meta`, {
@@ -3728,10 +3744,13 @@ function playOfflineItem(item) {
 }
 
 function closePlayer() {
+  const closedVid = state.playerCurrentVideoId || "";
   state.playerOpen = false;
   clearTimeout(state.playerIdleTimer);
   closePlayerMenus();
   tearDownPlayerMedia();
+  // Signal idle so any queued >=85% auto-complete jobs can finish intro/outro cleanly now!
+  notifyPlaybackState(false, closedVid);
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});
   }
@@ -3859,6 +3878,8 @@ function initCinemaPlayer() {
     updatePlayerPlayIcons();
     if (state.playerMode === "hls" && state.playerPlaylistIdx + 1 < state.playerPlaylist.length) {
       playNextInPlaylist();
+    } else {
+      notifyPlaybackState(false, state.playerCurrentVideoId || "");
     }
   });
 

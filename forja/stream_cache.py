@@ -234,12 +234,20 @@ class StreamCacheManager:
         self._token_lock = threading.Lock()
         self._fresh_tokens: Dict[str, Tuple[float, str]] = {}
 
-        # >=85% Auto-Complete background engine
+        # >=85% Auto-Complete background engine (strictly yields to active playback!)
         self._complete_lock = threading.Lock()
         self._completing: Dict[str, Dict[str, Any]] = {}  # video_id -> progress dict
         self._complete_cooldown: Dict[str, float] = {}  # video_id -> monotonic ts of last failure/check
         self._save_counter_per_vid: Dict[str, int] = {}
         self._event_cb: Optional[Callable[[str, Any], None]] = None
+
+        # Active playback tracking so auto-complete NEVER steals Wi-Fi while watching
+        self._playback_lock = threading.Lock()
+        self._active_playback: bool = False
+        self._last_live_stream_ts: float = 0.0
+        self._last_watched_vid: str = ""
+        self._idle_event = threading.Event()
+        self._idle_event.set()
 
         self._prefetch_pool = concurrent.futures.ThreadPoolExecutor(
             max_workers=3,
@@ -272,6 +280,66 @@ class StreamCacheManager:
                 cb(event_type, payload)
             except Exception:
                 pass
+
+    def set_playback_active(self, active: bool, video_id: str = "") -> None:
+        """Called by the Cinema Player when playback starts/stops so auto-complete yields 100% of Wi-Fi."""
+        check_vid = ""
+        with self._playback_lock:
+            self._active_playback = bool(active)
+            if video_id and video_id != "trailer":
+                self._last_watched_vid = str(video_id)
+            if active:
+                self._last_live_stream_ts = time.monotonic()
+                self._idle_event.clear()
+            else:
+                self._last_live_stream_ts = 0.0
+                self._idle_event.set()
+                check_vid = self._last_watched_vid
+        logger.debug(f"StreamCache playback_active={active} video={video_id or check_vid}")
+        if not active and check_vid and not self._shutdown:
+            threading.Thread(
+                target=self.maybe_schedule_auto_complete,
+                args=(check_vid,),
+                name="forja-idle-ac-check",
+                daemon=True,
+            ).start()
+
+    def note_live_stream_activity(self) -> None:
+        """Record a live player segment fetch so auto-complete stays paused during active streaming."""
+        with self._playback_lock:
+            self._last_live_stream_ts = time.monotonic()
+
+    def is_user_actively_watching(self) -> bool:
+        """True while the user has a video playing in Cinema Player or fetched a live segment within 18s."""
+        with self._playback_lock:
+            if self._active_playback:
+                return True
+            if self._last_live_stream_ts > 0.0 and (time.monotonic() - self._last_live_stream_ts < 18.0):
+                return True
+            return False
+
+    def _wait_until_idle(self, video_id: str, reason: str, done_cnt: int, total_missing: int) -> bool:
+        """Pause auto-complete with 0 network usage while user is actively watching. Returns False if shutting down."""
+        announced_pause = False
+        while not self._shutdown and self.is_user_actively_watching():
+            if not announced_pause:
+                announced_pause = True
+                cur_cov = self.inspect_video_coverage(video_id, force=False)
+                prog = {
+                    "video_id": video_id,
+                    "status": "paused_watching",
+                    "reason": reason,
+                    "done": done_cnt,
+                    "total": total_missing,
+                    "percent": cur_cov.get("percent", 0),
+                }
+                with self._complete_lock:
+                    if video_id in self._completing:
+                        self._completing[video_id] = prog
+                logger.info(f"WatchCache auto-complete paused for video={video_id} (yielding bandwidth to active player)")
+                self._emit_event("cache_update", {"video_id": video_id, "completing": prog, "stats": self.get_stats()})
+            self._idle_event.wait(timeout=1.5)
+        return not self._shutdown
 
     # ------------------------------------------------------------------
     # Directory, Config & Index Management
@@ -1465,6 +1533,8 @@ class StreamCacheManager:
         3. Otherwise fetches resiliently with auto-reauth & saves to disk Watch Cache if enabled.
         4. If offline/failed, checks sibling quality cache on disk so ABR-switched episodes play offline!
         """
+        if trigger_prefetch:
+            self.note_live_stream_activity()
         hit = self.get_cached_segment(url)
         if hit is not None:
             data, ctype, src = hit
@@ -1639,6 +1709,10 @@ class StreamCacheManager:
     def _run_complete_video(self, video_id: str, reason: str) -> None:
         vid = str(video_id)
         try:
+            # Wait politely until the user is NOT actively watching a video (0 bytes/sec while watching!)
+            if not self._wait_until_idle(vid, reason, 0, 0):
+                return
+
             cov = self.inspect_video_coverage(vid, force=True)
             if cov.get("offline_complete"):
                 return
@@ -1649,7 +1723,6 @@ class StreamCacheManager:
             asset_id = str(master.get("asset_id") or cov.get("asset_id") or "")
             fresh_tok = self._get_fresh_token_for_asset(asset_id, force_refresh=False)
             if not fresh_tok:
-                # Try once forced refresh
                 fresh_tok = self._get_fresh_token_for_asset(asset_id, force_refresh=True)
             if not fresh_tok:
                 raise RuntimeError("Offline or unable to sign stream for auto-complete")
@@ -1659,15 +1732,13 @@ class StreamCacheManager:
             per_h = cov.get("per_height_present") or {}
             total_v = int(cov.get("total_video_segs") or 0)
 
-            # Decide which target video variant to use for missing segments:
-            # 1. If a single quality already has >=70% cached, finish THAT exact quality for uniform HD!
-            # 2. Otherwise fetch only the missing timeline indices at playable_height (minimum bytes on slow Wi-Fi!)
             best_h = int(cov.get("best_single_height") or 0)
             target_h = best_h or int(cov.get("playable_height") or 360)
             target_var = next((v for v in v_vars if v["height"] == target_h), v_vars[-1] if v_vars else None)
 
-            # Ensure target video variant playlist is cached on disk
             if target_var and not self.get_cached_variant(target_var["uri"]):
+                if not self._wait_until_idle(vid, reason, 0, 0):
+                    return
                 v_url = append_query(target_var["uri"], fresh_tok)
                 resp = self.api.session.get(v_url, timeout=(8, 18))
                 if resp.status_code == 200 and resp.text:
@@ -1679,8 +1750,9 @@ class StreamCacheManager:
                     )
                     cov = self.inspect_video_coverage(vid, force=True)
 
-            # Ensure audio variant playlist is cached on disk too
             if a_var and not self.get_cached_variant(a_var["uri"]):
+                if not self._wait_until_idle(vid, reason, 0, 0):
+                    return
                 a_url = append_query(a_var["uri"], fresh_tok)
                 resp = self.api.session.get(a_url, timeout=(8, 18))
                 if resp.status_code == 200 and resp.text:
@@ -1692,7 +1764,6 @@ class StreamCacheManager:
                     )
                     cov = self.inspect_video_coverage(vid, force=True)
 
-            # Build exact list of missing segment URLs to download
             missing_urls: List[str] = []
             finish_uniform = (
                 target_var is not None
@@ -1711,7 +1782,6 @@ class StreamCacheManager:
                         if idx in missing_idx_set and self._find_existing_segment_path(ent["cpath"]) is None:
                             missing_urls.append(append_query(ent["uri"], fresh_tok))
 
-            # Add any missing audio segments
             for ent in cov.get("audio_entries") or []:
                 if not ent.get("disk_path") and self._find_existing_segment_path(ent["cpath"]) is None:
                     missing_urls.append(append_query(ent["uri"], fresh_tok))
@@ -1723,7 +1793,7 @@ class StreamCacheManager:
 
             logger.info(
                 f"WatchCache auto-complete ({reason}) video={vid}: fetching {total_missing} missing segment(s) "
-                f"(target={target_h}p, uniform={finish_uniform})"
+                f"(target={target_h}p, uniform={finish_uniform}, idle-only)"
             )
 
             done_cnt = 0
@@ -1746,22 +1816,22 @@ class StreamCacheManager:
 
             _update_prog()
 
-            # Gentle 2-worker fetch so active streaming is never starved
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2, thread_name_prefix="forja-ac-seg") as pool:
-                futures = [pool.submit(self._fetch_upstream_with_retry, u) for u in missing_urls]
-                for fut, u in zip(futures, missing_urls):
-                    if self._shutdown or limit_hit:
+            # Strictly idle-only sequential fetch: pauses immediately with 0 bytes/s if user starts watching!
+            for u in missing_urls:
+                if self._shutdown or limit_hit:
+                    break
+                if not self._wait_until_idle(vid, reason, done_cnt, total_missing):
+                    break
+                data, ctype, status = self._fetch_upstream_with_retry(u)
+                if status == 200 and data:
+                    save_res = self.save_segment(u, data, ctype, check_autocomplete=False)
+                    if save_res == "LIMIT_REACHED":
+                        limit_hit = True
+                        logger.info(f"WatchCache auto-complete paused for video={vid}: storage cap reached")
                         break
-                    data, ctype, status = fut.result()
-                    if status == 200 and data:
-                        save_res = self.save_segment(u, data, ctype, check_autocomplete=False)
-                        if save_res == "LIMIT_REACHED":
-                            limit_hit = True
-                            logger.info(f"WatchCache auto-complete paused for video={vid}: storage cap reached")
-                            break
-                    done_cnt += 1
-                    if done_cnt % 3 == 0 or done_cnt == total_missing:
-                        _update_prog()
+                done_cnt += 1
+                if done_cnt % 2 == 0 or done_cnt == total_missing:
+                    _update_prog()
 
             final_cov = self.inspect_video_coverage(vid, force=True)
             with self._lock:
@@ -2190,6 +2260,7 @@ class StreamCacheManager:
 
     def shutdown(self) -> None:
         self._shutdown = True
+        self._idle_event.set()
         with self._lock:
             self._save_index_unlocked(force=True)
         for pool in (self._prefetch_pool, self._complete_pool, self._thumb_pool):

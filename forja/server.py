@@ -1053,6 +1053,13 @@ class ForjaAppServer:
                         self._send_json(HTTPStatus.OK, {"ok": bool(vid)})
                         return
 
+                    if path == "/api/stream_cache/playback_state":
+                        playing = bool(data.get("playing", False))
+                        vid = str(data.get("video_id") or "").strip()
+                        server_ref.stream_cache.set_playback_active(playing, video_id=vid)
+                        self._send_json(HTTPStatus.OK, {"ok": True, "playing": playing})
+                        return
+
                     if path.startswith("/api/stream_cache/complete/"):
                         vid = unquote(path[len("/api/stream_cache/complete/") :]).strip("/")
                         ok = server_ref.stream_cache.trigger_complete_video(vid, reason="manual")
