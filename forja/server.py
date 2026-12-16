@@ -137,6 +137,7 @@ class ForjaAppServer:
         self.web_mode = os.environ.get("FORJA_WEB_MODE", "").lower() in ("1", "true", "yes")
         self.stream_cache = StreamCacheManager(self.api, self.config, web_mode=self.web_mode)
         self.downloads = DownloadManager(self.api, self.config)
+        self.stream_cache.set_event_callback(lambda ev, payload: self.downloads._emit(ev, payload))
         self.library = OfflineLibrary(self.config, self.downloads)
         self.web_dir = get_resource_path("web").resolve()
         self.folder_picker = folder_picker
@@ -385,6 +386,22 @@ class ForjaAppServer:
                         info.get("subtitle_tracks") or [],
                     )
                 except Exception as exc:
+                    # Prefer synthesized cross-quality offline master so mixed-ABR episodes play glitch-free offline!
+                    synth_master = server_ref.stream_cache.build_offline_master(cache_vid, allow_online_gaps=False)
+                    if synth_master:
+                        logger.info(f"Serving synthesized offline HLS master for video_id={cache_vid}: {exc}")
+                        v_stat = server_ref.stream_cache.get_video_status(cache_vid)
+                        self._send_bytes(
+                            HTTPStatus.OK,
+                            synth_master.encode("utf-8"),
+                            "application/vnd.apple.mpegurl; charset=utf-8",
+                            extra_headers={
+                                "X-Forja-Cache": "CACHE-OFFLINE",
+                                "X-Forja-Cached-Height": str(v_stat.get("preferred_height") or 0),
+                                "X-Forja-Cached-Percent": str(v_stat.get("percent") or 0),
+                            },
+                        )
+                        return
                     cached = server_ref.stream_cache.get_cached_master(cache_vid)
                     if not cached and stream_url:
                         aid, _, _ = canonical_url_info(stream_url)
@@ -723,6 +740,42 @@ class ForjaAppServer:
                         )
                         return
 
+                    if path == "/api/hls/offline_master":
+                        vid = q1("video_id", "")
+                        gaps = q1("gaps", "0") in ("1", "true", "yes")
+                        playlist = server_ref.stream_cache.build_offline_master(vid, allow_online_gaps=gaps)
+                        if not playlist:
+                            self._send_json(HTTPStatus.NOT_FOUND, {"error": "No cached offline stream for this video"})
+                            return
+                        v_stat = server_ref.stream_cache.get_video_status(vid)
+                        self._send_bytes(
+                            HTTPStatus.OK,
+                            playlist.encode("utf-8"),
+                            "application/vnd.apple.mpegurl; charset=utf-8",
+                            extra_headers={
+                                "X-Forja-Cache": "CACHE-OFFLINE",
+                                "X-Forja-Cached-Height": str(v_stat.get("preferred_height") or 0),
+                                "X-Forja-Cached-Percent": str(v_stat.get("percent") or 0),
+                            },
+                        )
+                        return
+
+                    if path == "/api/hls/offline_variant":
+                        vid = q1("video_id", "")
+                        track = q1("track", "video")
+                        gaps = q1("gaps", "0") in ("1", "true", "yes")
+                        playlist = server_ref.stream_cache.build_offline_variant(vid, track=track, allow_online_gaps=gaps)
+                        if not playlist:
+                            self._send_json(HTTPStatus.NOT_FOUND, {"error": "Offline variant unavailable"})
+                            return
+                        self._send_bytes(
+                            HTTPStatus.OK,
+                            playlist.encode("utf-8"),
+                            "application/vnd.apple.mpegurl; charset=utf-8",
+                            extra_headers={"X-Forja-Cache": "HIT-DISK"},
+                        )
+                        return
+
                     if path == "/api/health":
                         self._send_json(
                             HTTPStatus.OK,
@@ -753,6 +806,31 @@ class ForjaAppServer:
 
                     if path == "/api/stream_cache/stats":
                         self._send_json(HTTPStatus.OK, server_ref.stream_cache.get_stats())
+                        return
+
+                    if path == "/api/stream_cache/items":
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {
+                                "items": server_ref.stream_cache.list_cached_videos(),
+                                "stats": server_ref.stream_cache.get_stats(),
+                            },
+                        )
+                        return
+
+                    if path.startswith("/api/stream_cache/thumb/"):
+                        vid = unquote(path[len("/api/stream_cache/thumb/") :]).strip("/")
+                        thumb = server_ref.stream_cache.get_video_thumb_path(vid)
+                        if thumb and thumb.is_file():
+                            ctype, _ = mimetypes.guess_type(str(thumb))
+                            self._send_bytes(
+                                HTTPStatus.OK,
+                                thumb.read_bytes(),
+                                ctype or "image/jpeg",
+                                "public, max-age=86400",
+                            )
+                            return
+                        self._send_bytes(HTTPStatus.OK, FALLBACK_POSTER_SVG, "image/svg+xml", "no-store")
                         return
 
                     if path == "/api/stream_cache/videos":
@@ -799,7 +877,9 @@ class ForjaAppServer:
                     if path.startswith("/api/content/"):
                         slug = unquote(path[len("/api/content/") :]).strip("/")
                         lang = q1("lang", server_ref.config.get("catalog_lang", "ar"))
-                        self._send_json(HTTPStatus.OK, server_ref.api.get_content(slug=slug, lang=lang))
+                        detail = server_ref.api.get_content(slug=slug, lang=lang)
+                        server_ref.stream_cache.backfill_from_content_detail(detail)
+                        self._send_json(HTTPStatus.OK, detail)
                         return
 
                     if path.startswith("/api/stream/"):
@@ -828,12 +908,19 @@ class ForjaAppServer:
                         return
 
                     if path == "/api/library":
-                        items = server_ref.library.scan(generate_thumbs=False)
+                        mp4_items = server_ref.library.scan(generate_thumbs=False)
+                        for it in mp4_items:
+                            it["source"] = "mp4"
+                            it["offline_complete"] = True
+                            it["percent"] = 100
+                        cached_items = server_ref.stream_cache.list_cached_videos()
                         self._send_json(
                             HTTPStatus.OK,
                             {
-                                "items": items,
-                                "total": len(items),
+                                "items": mp4_items,
+                                "cached_items": cached_items,
+                                "cache_stats": server_ref.stream_cache.get_stats(),
+                                "total": len(mp4_items) + len(cached_items),
                                 "download_dir": server_ref.config.get("download_dir", ""),
                             },
                         )
@@ -959,6 +1046,28 @@ class ForjaAppServer:
                             self._send_json(HTTPStatus.OK, {"path": None})
                         return
 
+                    if path == "/api/stream_cache/meta":
+                        vid = str(data.get("video_id") or "").strip()
+                        if vid:
+                            server_ref.stream_cache.update_video_metadata(vid, data, create=True)
+                        self._send_json(HTTPStatus.OK, {"ok": bool(vid)})
+                        return
+
+                    if path.startswith("/api/stream_cache/complete/"):
+                        vid = unquote(path[len("/api/stream_cache/complete/") :]).strip("/")
+                        ok = server_ref.stream_cache.trigger_complete_video(vid, reason="manual")
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {"ok": ok, "video": server_ref.stream_cache.get_video_status(vid)},
+                        )
+                        return
+
+                    if path.startswith("/api/stream_cache/export/"):
+                        vid = unquote(path[len("/api/stream_cache/export/") :]).strip("/")
+                        result = server_ref.stream_cache.export_video_to_mp4(vid)
+                        self._send_json(HTTPStatus.OK, result)
+                        return
+
                     if path == "/api/stream_cache/clear":
                         freed = server_ref.stream_cache.clear_all()
                         self._send_json(
@@ -1041,6 +1150,18 @@ class ForjaAppServer:
                         item_id = unquote(path[len("/api/library/") :]).strip("/")
                         ok = server_ref.library.delete_item(item_id)
                         self._send_json(HTTPStatus.OK, {"ok": ok})
+                        return
+                    if path.startswith("/api/stream_cache/video/"):
+                        vid = unquote(path[len("/api/stream_cache/video/") :]).strip("/")
+                        freed = server_ref.stream_cache.delete_video(vid)
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {
+                                "ok": freed > 0,
+                                "freed_bytes": freed,
+                                "stats": server_ref.stream_cache.get_stats(),
+                            },
+                        )
                         return
                     self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
                 except Exception as exc:

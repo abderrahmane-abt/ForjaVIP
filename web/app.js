@@ -154,6 +154,33 @@ const I18N = {
     player_reconnecting: "Reconnexion...",
     cached_full_badge: "En cache",
     cached_part_badge: "Cache",
+    cached_completing_badge: "Finalisation",
+    offline_mode_btn: "Hors ligne",
+    offline_mode_active: "Mode hors ligne",
+    offline_banner_msg: "Mode hors ligne — affichage de vos téléchargements MP4 et vidéos enregistrées automatiquement",
+    go_online: "Reconnecter",
+    lib_stat_ready: "Prêts hors ligne",
+    lib_stat_autosaved: "Auto-enregistrés",
+    lib_stat_partial: "Partiels",
+    lib_stat_space: "Espace local",
+    lib_filter_ready: "Prêts 100%",
+    lib_filter_mp4: "MP4",
+    lib_filter_autosaved: "Auto-enregistrés",
+    lib_filter_partial: "Partiels",
+    autosaved_badge: "Auto-enregistré 100%",
+    export_mp4: "Exporter MP4",
+    exporting_mp4: "Export...",
+    finish_offline: "Compléter",
+    toast_mp4_exported: "MP4 enregistré sans Internet",
+    toast_completing_started: "Téléchargement des parties manquantes lancé...",
+    toast_cache_video_deleted: "Vidéo supprimée du cache local",
+    toast_offline_fallback: "Pas d'Internet — bascule automatique en mode hors ligne",
+    dl_filter_autosaved: "Auto-enregistrés",
+    dl_autosaved_tag: "Auto-enregistré (Cache)",
+    stream_cache_auto_complete: "Compléter automatiquement à partir de 85%",
+    stream_cache_auto_complete_hint: "Télécharge en douceur l'intro/outro manquantes dès que 85% est vu pour rendre la vidéo 100% hors ligne",
+    stream_cache_auto_pct: "Seuil de complétion automatique",
+    stream_cache_auto_pct_hint: "Pourcentage regardé à partir duquel les parties restantes sont complétées automatiquement",
   },
   ar: {
     nav_home: "الرئيسية",
@@ -306,6 +333,33 @@ const I18N = {
     player_reconnecting: "جاري إعادة الاتصال...",
     cached_full_badge: "محفوظ بالكامل",
     cached_part_badge: "محفوظ",
+    cached_completing_badge: "جاري الإكمال",
+    offline_mode_btn: "بدون إنترنت",
+    offline_mode_active: "وضع بدون إنترنت",
+    offline_banner_msg: "وضع عدم الاتصال — يتم عرض الفيديوهات المحملة والمحفوظة تلقائياً فقط",
+    go_online: "العودة للإنترنت",
+    lib_stat_ready: "جاهز بدون إنترنت",
+    lib_stat_autosaved: "محفوظ تلقائياً",
+    lib_stat_partial: "جزئي",
+    lib_stat_space: "المساحة المحلية",
+    lib_filter_ready: "جاهز 100%",
+    lib_filter_mp4: "ملفات MP4",
+    lib_filter_autosaved: "محفوظ تلقائياً",
+    lib_filter_partial: "جزئي",
+    autosaved_badge: "محفوظ تلقائياً 100%",
+    export_mp4: "حفظ كـ MP4",
+    exporting_mp4: "جاري الحفظ...",
+    finish_offline: "إكمال الباقي",
+    toast_mp4_exported: "تم حفظ ملف MP4 محلياً بدون إنترنت",
+    toast_completing_started: "بدأ تحميل الأجزاء المتبقية فقط...",
+    toast_cache_video_deleted: "تم حذف الفيديو من ذاكرة المشاهدة",
+    toast_offline_fallback: "لا يوجد اتصال — تم التبديل تلقائياً لوضع بدون إنترنت",
+    dl_filter_autosaved: "المحفوظ تلقائياً",
+    dl_autosaved_tag: "محفوظ تلقائياً (ذاكرة المشاهدة)",
+    stream_cache_auto_complete: "إكمال الحلقات تلقائياً عند تجاوز 85%",
+    stream_cache_auto_complete_hint: "يكمل تلقائياً المقدمة والنهاية المتبقية في الخلفية لتصبح الحلقة جاهزة 100% بدون إنترنت",
+    stream_cache_auto_pct: "نسبة الإكمال التلقائي",
+    stream_cache_auto_pct_hint: "النسبة التي يبدأ عندها التطبيق إكمال الأجزاء المتبقية تلقائياً",
   },
   en: {
     nav_home: "Home",
@@ -458,6 +512,33 @@ const I18N = {
     player_reconnecting: "Reconnecting...",
     cached_full_badge: "Cached",
     cached_part_badge: "Cached",
+    cached_completing_badge: "Completing",
+    offline_mode_btn: "Offline Mode",
+    offline_mode_active: "Offline Mode",
+    offline_banner_msg: "Offline Mode — showing your downloaded MP4s and auto-saved watch cache videos",
+    go_online: "Go Online",
+    lib_stat_ready: "Ready Offline",
+    lib_stat_autosaved: "Auto-Saved",
+    lib_stat_partial: "Partial",
+    lib_stat_space: "Local Storage",
+    lib_filter_ready: "Ready 100%",
+    lib_filter_mp4: "MP4 Files",
+    lib_filter_autosaved: "Auto-Saved",
+    lib_filter_partial: "Partial",
+    autosaved_badge: "Auto-Saved 100%",
+    export_mp4: "Save as MP4",
+    exporting_mp4: "Saving...",
+    finish_offline: "Finish",
+    toast_mp4_exported: "Saved as standalone MP4 (0 MB network)",
+    toast_completing_started: "Fetching remaining missing segments...",
+    toast_cache_video_deleted: "Video removed from Watch Cache",
+    toast_offline_fallback: "No internet — switched automatically to Offline Mode",
+    dl_filter_autosaved: "Auto-Saved",
+    dl_autosaved_tag: "Auto-Saved (Watch Cache)",
+    stream_cache_auto_complete: "Auto-complete videos above 85% watched",
+    stream_cache_auto_complete_hint: "Quietly fetches skipped intro/outro parts in the background so almost-finished episodes become 100% offline-ready",
+    stream_cache_auto_pct: "Auto-complete threshold",
+    stream_cache_auto_pct_hint: "Percentage watched at which remaining intro/outro segments are auto-fetched",
   },
 };
 
@@ -503,11 +584,14 @@ const state = {
     stream_cache_dir: "",
     stream_cache_max_gb: 10,
     stream_cache_policy: "stop",
+    stream_cache_auto_complete: true,
+    stream_cache_auto_complete_pct: 85,
     slow_wifi_mode: false,
   },
-  health: { mode: "desktop", ffmpeg_available: true, version: "2.1.0", log_path: "" },
+  health: { mode: "desktop", ffmpeg_available: true, version: "2.2.0", log_path: "" },
   streamCacheStats: null,
   detailCacheMap: {},
+  offlineMode: false,
   menu: [],
   view: "home",
   navToken: 0,
@@ -532,6 +616,8 @@ const state = {
   dlSummary: { active: 0, queued: 0, paused: 0, completed: 0, failed: 0, total_speed_bps: 0 },
   dlFilter: "all",
   library: [],
+  cachedLibrary: [],
+  libFilter: "all",
   libraryFilter: "",
   advancedSettings: false,
   sidebarOpen: false,
@@ -807,6 +893,7 @@ function applyLocalization() {
   document.querySelectorAll("#langSwitch .lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === lang);
   });
+  updateOfflineModeUI();
 }
 
 function categoryIconSvg(slug) {
@@ -880,7 +967,8 @@ function updateActiveNav() {
 
 function updateDownloadIndicators() {
   const sum = state.dlSummary;
-  const inFlight = (sum.active || 0) + (sum.queued || 0);
+  const activeAutoComplete = (state.cachedLibrary || []).filter((x) => x.completing).length;
+  const inFlight = (sum.active || 0) + (sum.queued || 0) + activeAutoComplete;
   const badge = document.getElementById("navDownloadsBadge");
   if (badge) {
     badge.textContent = String(inFlight);
@@ -897,6 +985,9 @@ function updateDownloadIndicators() {
     if (sum.active > 0) {
       pill.classList.remove("hidden");
       pillText.textContent = `${sum.active} · ${formatSpeed(sum.total_speed_bps)}`;
+    } else if (activeAutoComplete > 0) {
+      pill.classList.remove("hidden");
+      pillText.textContent = `${t("cached_completing_badge")} (${activeAutoComplete})`;
     } else {
       pill.classList.add("hidden");
     }
@@ -906,9 +997,42 @@ function updateDownloadIndicators() {
 function updateLibraryBadge() {
   const badge = document.getElementById("navLibraryBadge");
   if (!badge) return;
-  const count = state.library.length;
+  const count = (state.library ? state.library.length : 0) + (state.cachedLibrary ? state.cachedLibrary.length : 0);
   badge.textContent = String(count);
   badge.classList.toggle("hidden", count === 0);
+}
+
+function updateOfflineModeUI() {
+  const btn = document.getElementById("offlineModeToggleBtn");
+  const lbl = document.getElementById("offlineModeToggleText");
+  const banner = document.getElementById("offlineModeBanner");
+  if (btn) {
+    btn.classList.toggle("hidden", isWebMode());
+    btn.classList.toggle("active", state.offlineMode);
+  }
+  if (lbl) {
+    lbl.textContent = state.offlineMode ? t("offline_mode_active") : t("offline_mode_btn");
+  }
+  if (banner) {
+    banner.classList.toggle("hidden", !state.offlineMode || isWebMode());
+  }
+}
+
+async function enterOfflineMode(autoTriggered = false) {
+  if (isWebMode()) return;
+  state.offlineMode = true;
+  updateOfflineModeUI();
+  if (autoTriggered) {
+    showToast(t("toast_offline_fallback"), "info");
+  }
+  await openLibrary();
+}
+
+async function exitOfflineMode() {
+  state.offlineMode = false;
+  updateOfflineModeUI();
+  await loadMenu();
+  await openHome(false);
 }
 
 function isVideoCompleted(videoId) {
@@ -975,12 +1099,20 @@ async function openHome(pushHistory = true) {
   try {
     const data = await api(`/api/home?lang=${encodeURIComponent(catalogLang())}`);
     if (token !== state.navToken) return;
+    if (state.offlineMode) {
+      state.offlineMode = false;
+      updateOfflineModeUI();
+    }
     state.heroItems = data.featured || [];
     state.heroIndex = 0;
     renderHome(data);
   } catch (err) {
     if (token !== state.navToken) return;
     logUI("error", "Home load failed", { error: err.message });
+    if (!isWebMode()) {
+      await enterOfflineMode(true);
+      return;
+    }
     document.getElementById("mainContent").innerHTML = `
       <div class="empty-state">
         <p>${esc(err.message)}</p>
@@ -1431,13 +1563,24 @@ function buildSeasonPlaylist(detail, season) {
     streamUrl: ep.stream_url || "",
     showTitle: detail.name,
     epTitle: `S${String(ep.season_number).padStart(2, "0")}E${String(ep.episode_number).padStart(2, "0")} · ${ep.name}`,
+    rawTitle: ep.name,
+    seasonNumber: ep.season_number || season.season_number || 1,
+    episodeNumber: ep.episode_number || 0,
+    slug: detail.slug || "",
+    thumb: ep.thumb || detail.backdrop || detail.thumb || detail.poster || "",
+    duration: ep.duration || 0,
+    year: detail.year || "",
+    isSeries: true,
   }));
 }
 
 function renderCachePillHtml(videoId) {
   const st = state.detailCacheMap && state.detailCacheMap[String(videoId)];
   if (!st || !st.cached_segments || st.percent <= 0) return "";
-  const isFull = st.percent >= 95;
+  if (st.completing) {
+    return `<span class="ep-cache-pill completing">${esc(t("cached_completing_badge"))} ${st.percent}%...</span>`;
+  }
+  const isFull = Boolean(st.offline_complete);
   const label = isFull ? `✓ ${t("cached_full_badge")}` : `${t("cached_part_badge")} ${st.percent}%`;
   return `<span class="ep-cache-pill ${isFull ? "full" : ""}">${esc(label)}</span>`;
 }
@@ -1728,6 +1871,12 @@ function renderDetailView() {
         streamUrl: d.movie.stream_url || "",
         showTitle: d.name,
         epTitle: d.year || t("film_badge"),
+        rawTitle: d.name,
+        slug: d.slug || "",
+        thumb: d.backdrop || d.thumb || d.poster || "",
+        duration: d.duration || 0,
+        year: d.year || "",
+        isSeries: false,
       });
     });
   }
@@ -1976,15 +2125,19 @@ async function enqueueSelectedEpisodes(detail) {
   }
 }
 
-/* --- Offline Media Library View --- */
+/* --- Unified Offline Media Library & Offline Mode Cinema Hub --- */
 
 async function refreshLibrary(silent = false) {
   if (isWebMode()) return;
   try {
     const data = await api("/api/library");
     state.library = data.items || [];
+    state.cachedLibrary = data.cached_items || [];
+    if (data.cache_stats) state.streamCacheStats = data.cache_stats;
     updateLibraryBadge();
+    updateDownloadIndicators();
     if (state.view === "library") renderLibraryView();
+    if (state.view === "downloads") renderDownloadsView();
   } catch (err) {
     if (!silent) showToast(err.message, "error");
   }
@@ -2001,25 +2154,116 @@ async function openLibrary() {
   renderLibraryView();
 }
 
+function buildOfflineCachedPlaylist(targetItem) {
+  const show = (targetItem.show_name || "").trim();
+  let peers = [];
+  if (show) {
+    peers = (state.cachedLibrary || [])
+      .filter((x) => (x.show_name || "").trim() === show)
+      .sort((a, b) => (a.season_number - b.season_number) || (a.episode_number - b.episode_number));
+  }
+  if (!peers.length) peers = [targetItem];
+  return peers.map((it) => ({
+    videoId: it.video_id,
+    showTitle: it.show_name || it.raw_title || it.title,
+    epTitle: it.show_name ? it.title : `${it.quality || "HLS"} · ${it.percent}%`,
+    rawTitle: it.raw_title || it.title,
+    seasonNumber: it.season_number || 0,
+    episodeNumber: it.episode_number || 0,
+    slug: it.slug || "",
+    thumb: it.remote_thumb || "",
+    duration: it.duration || 0,
+    year: it.year || "",
+    isSeries: Boolean(it.is_series),
+    offlineOnly: Boolean(state.offlineMode || it.offline_complete),
+    isWatchCache: true,
+    cachedPercent: it.percent || 0,
+  }));
+}
+
+async function exportCachedVideoToMp4(videoId, btnEl = null) {
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = t("exporting_mp4");
+  }
+  try {
+    const res = await api(`/api/stream_cache/export/${encodeURIComponent(videoId)}`, { method: "POST" });
+    showToast(`${t("toast_mp4_exported")}: ${res.filename || ""}`, "success");
+    await refreshLibrary(true);
+  } catch (err) {
+    showToast(err.message, "error");
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = t("export_mp4");
+    }
+  }
+}
+
+async function triggerCompleteCachedVideo(videoId, btnEl = null) {
+  if (btnEl) btnEl.disabled = true;
+  try {
+    await api(`/api/stream_cache/complete/${encodeURIComponent(videoId)}`, { method: "POST" });
+    showToast(t("toast_completing_started"), "success");
+    await refreshLibrary(true);
+  } catch (err) {
+    showToast(err.message, "error");
+    if (btnEl) btnEl.disabled = false;
+  }
+}
+
+async function deleteCachedVideo(videoId) {
+  if (!confirm(t("lib_delete_confirm"))) return;
+  try {
+    await api(`/api/stream_cache/video/${encodeURIComponent(videoId)}`, { method: "DELETE" });
+    showToast(t("toast_cache_video_deleted"), "success");
+    await refreshLibrary(true);
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
 function renderLibraryView() {
   const main = document.getElementById("mainContent");
+  const mp4Items = state.library || [];
+  const cachedItems = state.cachedLibrary || [];
+  const cachedComplete = cachedItems.filter((x) => x.offline_complete);
+  const cachedPartial = cachedItems.filter((x) => !x.offline_complete);
+  const allItems = [...mp4Items, ...cachedItems].sort((a, b) => (b.modified || 0) - (a.modified || 0));
+
+  const readyCount = mp4Items.length + cachedComplete.length;
+  const totalBytes = allItems.reduce((acc, it) => acc + Number(it.size_bytes || 0), 0);
+
+  const counts = {
+    all: allItems.length,
+    ready: readyCount,
+    mp4: mp4Items.length,
+    cached_complete: cachedComplete.length,
+    cached_partial: cachedPartial.length,
+  };
+
+  let subset = allItems;
+  if (state.libFilter === "ready") subset = allItems.filter((x) => x.source === "mp4" || x.offline_complete);
+  else if (state.libFilter === "mp4") subset = mp4Items;
+  else if (state.libFilter === "cached_complete") subset = cachedComplete;
+  else if (state.libFilter === "cached_partial") subset = cachedPartial;
+
   const filterLow = state.libraryFilter.trim().toLowerCase();
   const filtered = filterLow
-    ? state.library.filter(
+    ? subset.filter(
         (it) =>
           (it.title || "").toLowerCase().includes(filterLow) ||
           (it.show_name || "").toLowerCase().includes(filterLow) ||
           (it.filename || "").toLowerCase().includes(filterLow)
       )
-    : state.library;
+    : subset;
 
   main.innerHTML = `
     <div class="page-header">
       <div class="page-title-group">
-        <h1 class="page-title">${esc(t("lib_title"))}</h1>
+        <h1 class="page-title">${esc(state.offlineMode ? t("offline_mode_active") : t("lib_title"))}</h1>
         <span class="count-pill">${filtered.length}</span>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <input
           type="text"
           id="libLocalFilter"
@@ -2032,38 +2276,101 @@ function renderLibraryView() {
       </div>
     </div>
 
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">${esc(t("lib_stat_ready"))}</div>
+        <div class="stat-value green">${readyCount}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">${esc(t("lib_stat_autosaved"))}</div>
+        <div class="stat-value accent">${cachedComplete.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">${esc(t("lib_stat_partial"))}</div>
+        <div class="stat-value gold">${cachedPartial.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">${esc(t("lib_stat_space"))}</div>
+        <div class="stat-value">${esc(formatBytes(totalBytes))}</div>
+      </div>
+    </div>
+
+    <div class="chips-bar">
+      <button class="chip ${state.libFilter === "all" ? "active" : ""}" data-lib-filter="all">${esc(t("filter_all"))} <span class="chip-count">${counts.all}</span></button>
+      <button class="chip ${state.libFilter === "ready" ? "active" : ""}" data-lib-filter="ready">${esc(t("lib_filter_ready"))} <span class="chip-count">${counts.ready}</span></button>
+      <button class="chip ${state.libFilter === "mp4" ? "active" : ""}" data-lib-filter="mp4">${esc(t("lib_filter_mp4"))} <span class="chip-count">${counts.mp4}</span></button>
+      <button class="chip ${state.libFilter === "cached_complete" ? "active" : ""}" data-lib-filter="cached_complete">${esc(t("lib_filter_autosaved"))} <span class="chip-count">${counts.cached_complete}</span></button>
+      <button class="chip ${state.libFilter === "cached_partial" ? "active" : ""}" data-lib-filter="cached_partial">${esc(t("lib_filter_partial"))} <span class="chip-count">${counts.cached_partial}</span></button>
+    </div>
+
     ${
       filtered.length
         ? `<div class="library-grid">
             ${filtered
               .map((item) => {
+                const isCache = item.source === "watch_cache";
                 const thumb = imgSrc(item.thumb || "");
+                const pct = isCache ? Number(item.percent || 0) : 100;
+                const isComplete = !isCache || Boolean(item.offline_complete);
+                const isCompleting = isCache && Boolean(item.completing);
+                const badgeCls = !isCache ? "mp4" : isCompleting ? "completing" : isComplete ? "cached-full" : "cached-part";
+                const badgeText = !isCache
+                  ? t("lib_offline_badge")
+                  : isCompleting
+                    ? `${t("cached_completing_badge")} ${pct}%`
+                    : isComplete
+                      ? `✓ ${t("autosaved_badge")}`
+                      : `${t("cached_part_badge")} ${pct}%`;
+
                 return `
                   <div class="library-card">
-                    <div class="lib-thumb-wrap" data-lib-play="${esc(item.id)}">
+                    <div class="lib-thumb-wrap" ${isCache ? `data-cache-play="${esc(item.video_id)}"` : `data-lib-play="${esc(item.id)}"`}>
                       <img class="lib-thumb-img" src="${esc(thumb)}" alt="${esc(item.title)}" referrerpolicy="no-referrer" loading="lazy" />
                       <div class="lib-thumb-overlay">
                         <div class="lib-play-circle">${ICON_PLAY}</div>
                       </div>
                       ${item.quality ? `<span class="lib-quality-badge">${esc(item.quality)}</span>` : ""}
+                      <span class="lib-source-badge ${badgeCls}">${esc(badgeText)}</span>
                       <span class="lib-size-badge">${esc(item.size_mb)} MB</span>
+                      ${
+                        isCache
+                          ? `<div class="lib-progress-bar"><div class="lib-progress-fill ${isComplete ? "complete" : ""}" style="width:${pct}%"></div></div>`
+                          : ""
+                      }
                     </div>
                     <div class="lib-body">
                       ${item.show_name ? `<div class="lib-show" dir="auto">${esc(item.show_name)}${item.season_label ? " · " + esc(item.season_label) : ""}</div>` : ""}
                       <div class="lib-title" dir="auto" title="${esc(item.title)}">${esc(item.title)}</div>
                       <div class="lib-meta">
-                        <span class="meta-pill">${esc(t("lib_offline_badge"))}</span>
+                        ${
+                          isCache
+                            ? `<span class="meta-pill ${isComplete ? "green" : "accent"}">${esc(item.covered_video_segs || 0)}/${esc(item.total_video_segs || 0)} segs</span>`
+                            : `<span class="meta-pill green">${esc(t("lib_offline_badge"))}</span>`
+                        }
                         ${item.subtitles && item.subtitles.length ? `<span class="meta-pill accent">${item.subtitles.length} SRT</span>` : ""}
+                        ${isCache && item.exported_mp4_path ? `<span class="meta-pill green">✓ MP4</span>` : ""}
                       </div>
                       <div class="lib-actions">
-                        <button class="btn btn-primary btn-sm" data-lib-play="${esc(item.id)}">
+                        <button class="btn btn-primary btn-sm" ${isCache ? `data-cache-play="${esc(item.video_id)}"` : `data-lib-play="${esc(item.id)}"`}>
                           ${ICON_PLAY}
                           <span>${esc(t("watch_now"))}</span>
                         </button>
-                        <button class="btn btn-secondary btn-sm" data-lib-reveal="${esc(item.path)}" title="${esc(t("reveal_folder"))}">
-                          ${esc(t("reveal_folder"))}
-                        </button>
-                        <button class="btn btn-ghost btn-sm" data-lib-delete="${esc(item.id)}" title="${esc(t("remove"))}">&times;</button>
+                        ${
+                          isCache && isComplete && !item.exported_mp4_path
+                            ? `<button class="btn btn-secondary btn-sm" data-cache-export="${esc(item.video_id)}">${esc(t("export_mp4"))}</button>`
+                            : ""
+                        }
+                        ${
+                          isCache && !isComplete && !isCompleting && !state.offlineMode
+                            ? `<button class="btn btn-secondary btn-sm" data-cache-complete="${esc(item.video_id)}">${esc(t("finish_offline"))} (${100 - pct}%)</button>`
+                            : ""
+                        }
+                        ${
+                          !isCache
+                            ? `<button class="btn btn-secondary btn-sm" data-lib-reveal="${esc(item.path)}" title="${esc(t("reveal_folder"))}">${esc(t("reveal_folder"))}</button>`
+                            : ""
+                        }
+                        <button class="btn btn-ghost btn-sm" ${isCache ? `data-cache-delete="${esc(item.video_id)}"` : `data-lib-delete="${esc(item.id)}"`} title="${esc(t("remove"))}">&times;</button>
                       </div>
                     </div>
                   </div>
@@ -2085,6 +2392,13 @@ function renderLibraryView() {
     api("/api/open", { method: "POST", body: JSON.stringify({ path: state.config.download_dir }) });
   });
 
+  main.querySelectorAll("[data-lib-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.libFilter = btn.dataset.libFilter;
+      renderLibraryView();
+    });
+  });
+
   const filterInput = document.getElementById("libLocalFilter");
   if (filterInput) {
     filterInput.addEventListener("input", (e) => {
@@ -2104,6 +2418,29 @@ function renderLibraryView() {
       const item = state.library.find((x) => x.id === el.dataset.libPlay);
       if (item) playOfflineItem(item);
     });
+  });
+
+  main.querySelectorAll("[data-cache-play]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const vid = String(el.dataset.cachePlay);
+      const item = (state.cachedLibrary || []).find((x) => String(x.video_id) === vid);
+      if (!item) return;
+      const playlist = buildOfflineCachedPlaylist(item);
+      const idx = Math.max(0, playlist.findIndex((p) => String(p.videoId) === vid));
+      playHlsStream({ ...playlist[idx], playlist, playlistIndex: idx });
+    });
+  });
+
+  main.querySelectorAll("[data-cache-export]").forEach((btn) => {
+    btn.addEventListener("click", () => exportCachedVideoToMp4(btn.dataset.cacheExport, btn));
+  });
+
+  main.querySelectorAll("[data-cache-complete]").forEach((btn) => {
+    btn.addEventListener("click", () => triggerCompleteCachedVideo(btn.dataset.cacheComplete, btn));
+  });
+
+  main.querySelectorAll("[data-cache-delete]").forEach((btn) => {
+    btn.addEventListener("click", () => deleteCachedVideo(btn.dataset.cacheDelete));
   });
 
   main.querySelectorAll("[data-lib-reveal]").forEach((btn) => {
@@ -2135,6 +2472,7 @@ function openDownloads() {
   resetScroll();
   state.view = "downloads";
   updateActiveNav();
+  refreshLibrary(true);
   renderDownloadsView();
 }
 
@@ -2154,29 +2492,88 @@ function downloadMetricsHtml(task, pct) {
   `;
 }
 
+function autoSavedCardHtml(item) {
+  const fullTitle = item.show_name ? `${item.show_name} · ${item.title}` : item.title;
+  const pct = Math.max(0, Math.min(100, Number(item.percent || 0)));
+  const isCompleting = Boolean(item.completing);
+  const thumb = imgSrc(item.thumb || "");
+  const badgeClass = isCompleting ? "completing" : "autosaved";
+  const badgeLabel = isCompleting
+    ? `${t("cached_completing_badge")} ${pct}%`
+    : `✓ ${t("dl_autosaved_tag")}`;
+
+  return `
+    <div class="dl-card autosaved-card" data-cache-card-id="${esc(item.video_id)}">
+      ${thumb ? `<img class="dl-thumb" src="${esc(thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.1'" />` : `<div class="dl-thumb"></div>`}
+      <div class="dl-body">
+        <div class="dl-top">
+          <div class="dl-title" dir="auto" title="${esc(fullTitle)}">${esc(fullTitle)}</div>
+          ${item.quality ? `<span class="meta-pill">${esc(item.quality)}</span>` : ""}
+          <span class="status-badge ${badgeClass}">${esc(badgeLabel)}</span>
+        </div>
+        <div class="dl-path">${esc(state.config.stream_cache_dir || "")}</div>
+        <div class="progress-track">
+          <div class="progress-fill ${isCompleting ? "downloading" : "completed"}" style="width:${pct}%"></div>
+        </div>
+        <div class="dl-metrics">
+          <span><strong>${pct}%</strong></span>
+          <span class="metric-chip">${ICON_SIZE} ${esc(formatBytes(item.size_bytes))}</span>
+          <span class="metric-chip">${esc(item.covered_video_segs || 0)}/${esc(item.total_video_segs || 0)} segs</span>
+        </div>
+      </div>
+      <div class="dl-actions">
+        <button class="btn btn-primary btn-sm" data-dl-cache-play="${esc(item.video_id)}">${esc(t("open_file"))}</button>
+        ${
+          item.offline_complete && !item.exported_mp4_path
+            ? `<button class="btn btn-secondary btn-sm" data-dl-cache-export="${esc(item.video_id)}">${esc(t("export_mp4"))}</button>`
+            : ""
+        }
+        <button class="btn btn-ghost btn-sm" data-dl-cache-del="${esc(item.video_id)}" title="${esc(t("remove"))}">&times;</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderDownloadsView() {
   const main = document.getElementById("mainContent");
   const sum = state.dlSummary;
+  const cachedAll = state.cachedLibrary || [];
+  const autoCompleting = cachedAll.filter((x) => Boolean(x.completing));
+  const autoSavedReady = cachedAll.filter((x) => Boolean(x.offline_complete) && !x.completing);
+  const autoSavedDisplay = [...autoCompleting, ...autoSavedReady];
 
   const counts = {
-    all: state.downloads.length,
-    active: state.downloads.filter((x) => ["queued", "resolving", "downloading", "remuxing", "paused"].includes(x.status)).length,
-    completed: state.downloads.filter((x) => x.status === "completed").length,
+    all: state.downloads.length + autoSavedDisplay.length,
+    active:
+      state.downloads.filter((x) => ["queued", "resolving", "downloading", "remuxing", "paused"].includes(x.status)).length +
+      autoCompleting.length,
+    completed: state.downloads.filter((x) => x.status === "completed").length + autoSavedReady.length,
+    autosaved: autoSavedDisplay.length,
     failed: state.downloads.filter((x) => ["failed", "cancelled"].includes(x.status)).length,
   };
 
-  const filtered = state.downloads.filter((task) => {
+  const filteredTasks = state.downloads.filter((task) => {
+    if (state.dlFilter === "autosaved") return false;
     if (state.dlFilter === "active") return ["queued", "resolving", "downloading", "remuxing", "paused"].includes(task.status);
     if (state.dlFilter === "completed") return task.status === "completed";
     if (state.dlFilter === "failed") return ["failed", "cancelled"].includes(task.status);
     return true;
   });
 
+  const filteredCached = autoSavedDisplay.filter((item) => {
+    if (state.dlFilter === "failed") return false;
+    if (state.dlFilter === "active") return Boolean(item.completing);
+    if (state.dlFilter === "completed") return Boolean(item.offline_complete);
+    return true; // "all" or "autosaved"
+  });
+
+  const totalShown = filteredTasks.length + filteredCached.length;
+
   main.innerHTML = `
     <div class="page-header">
       <div class="page-title-group">
         <h1 class="page-title">${esc(t("dl_title"))}</h1>
-        <span class="count-pill">${state.downloads.length}</span>
+        <span class="count-pill">${counts.all}</span>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-secondary btn-sm" id="dlOpenDirBtn">${esc(t("open_folder"))}</button>
@@ -2187,7 +2584,7 @@ function renderDownloadsView() {
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">${esc(t("dl_active"))}</div>
-        <div class="stat-value accent" id="statActive">${sum.active || 0}</div>
+        <div class="stat-value accent" id="statActive">${(sum.active || 0) + autoCompleting.length}</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">${esc(t("dl_queued"))}</div>
@@ -2195,7 +2592,7 @@ function renderDownloadsView() {
       </div>
       <div class="stat-card">
         <div class="stat-label">${esc(t("dl_completed"))}</div>
-        <div class="stat-value green" id="statCompleted">${sum.completed || 0}</div>
+        <div class="stat-value green" id="statCompleted">${(sum.completed || 0) + autoSavedReady.length}</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">${esc(t("dl_speed"))}</div>
@@ -2207,12 +2604,16 @@ function renderDownloadsView() {
       <button class="chip ${state.dlFilter === "all" ? "active" : ""}" data-dl-filter="all">${esc(t("filter_all"))} <span class="chip-count">${counts.all}</span></button>
       <button class="chip ${state.dlFilter === "active" ? "active" : ""}" data-dl-filter="active">${esc(t("filter_active"))} <span class="chip-count">${counts.active}</span></button>
       <button class="chip ${state.dlFilter === "completed" ? "active" : ""}" data-dl-filter="completed">${esc(t("filter_done"))} <span class="chip-count">${counts.completed}</span></button>
+      <button class="chip ${state.dlFilter === "autosaved" ? "active" : ""}" data-dl-filter="autosaved">${esc(t("dl_filter_autosaved"))} <span class="chip-count">${counts.autosaved}</span></button>
       <button class="chip ${state.dlFilter === "failed" ? "active" : ""}" data-dl-filter="failed">${esc(t("filter_failed"))} <span class="chip-count">${counts.failed}</span></button>
     </div>
 
     ${
-      filtered.length
-        ? `<div class="dl-list">${filtered.map(downloadCardHtml).join("")}</div>`
+      totalShown
+        ? `<div class="dl-list">
+            ${filteredTasks.map(downloadCardHtml).join("")}
+            ${filteredCached.map(autoSavedCardHtml).join("")}
+          </div>`
         : `<div class="empty-state">
             <div class="empty-icon">${ICON_DL}</div>
             <p>${esc(t("dl_empty"))}</p>
@@ -2235,6 +2636,23 @@ function renderDownloadsView() {
   });
 
   bindDownloadCardActions(main);
+
+  main.querySelectorAll("[data-dl-cache-play]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const vid = String(btn.dataset.dlCachePlay);
+      const item = (state.cachedLibrary || []).find((x) => String(x.video_id) === vid);
+      if (!item) return;
+      const playlist = buildOfflineCachedPlaylist(item);
+      const idx = Math.max(0, playlist.findIndex((p) => String(p.videoId) === vid));
+      playHlsStream({ ...playlist[idx], playlist, playlistIndex: idx });
+    });
+  });
+  main.querySelectorAll("[data-dl-cache-export]").forEach((btn) => {
+    btn.addEventListener("click", () => exportCachedVideoToMp4(btn.dataset.dlCacheExport, btn));
+  });
+  main.querySelectorAll("[data-dl-cache-del]").forEach((btn) => {
+    btn.addEventListener("click", () => deleteCachedVideo(btn.dataset.dlCacheDel));
+  });
 }
 
 function downloadCardHtml(task) {
@@ -2321,13 +2739,16 @@ function bindDownloadCardActions(container) {
 
 function updateDownloadStatsInPlace() {
   const sum = state.dlSummary;
+  const cachedAll = state.cachedLibrary || [];
+  const autoCompleting = cachedAll.filter((x) => Boolean(x.completing)).length;
+  const autoSavedReady = cachedAll.filter((x) => Boolean(x.offline_complete) && !x.completing).length;
   const a = document.getElementById("statActive");
   const q = document.getElementById("statQueued");
   const c = document.getElementById("statCompleted");
   const s = document.getElementById("statSpeed");
-  if (a) a.textContent = String(sum.active || 0);
+  if (a) a.textContent = String((sum.active || 0) + autoCompleting);
   if (q) q.textContent = String(sum.queued || 0);
-  if (c) c.textContent = String(sum.completed || 0);
+  if (c) c.textContent = String((sum.completed || 0) + autoSavedReady);
   if (s) s.textContent = formatSpeed(sum.total_speed_bps);
 }
 
@@ -2427,12 +2848,13 @@ function renderSettingsView() {
     { value: "stop", label: t("policy_stop") },
     { value: "auto_evict", label: t("policy_auto_evict") },
   ];
+  const autoPctOpts = [75, 80, 85, 90, 95].map((p) => ({ value: String(p), label: `${p}%` }));
 
   main.innerHTML = `
     <div class="page-header">
       <div class="page-title-group">
         <h1 class="page-title">${esc(t("settings_title"))}</h1>
-        <span class="count-pill">v${esc(state.health.version || "2.1.0")}</span>
+        <span class="count-pill">v${esc(state.health.version || "2.2.0")}</span>
       </div>
     </div>
 
@@ -2519,6 +2941,13 @@ function renderSettingsView() {
           </div>
           <div class="setting-row">
             <div class="setting-info">
+              <div class="setting-title">${esc(t("stream_cache_auto_complete"))}</div>
+              <div class="setting-hint">${esc(t("stream_cache_auto_complete_hint"))}</div>
+            </div>
+            <input type="checkbox" id="cfgStreamCacheAutoComplete" class="toggle" ${c.stream_cache_auto_complete !== false ? "checked" : ""} />
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
               <div class="setting-title">${esc(t("stream_cache_dir"))}</div>
               <div class="setting-hint">${esc(t("stream_cache_dir_hint"))}</div>
             </div>
@@ -2593,6 +3022,13 @@ function renderSettingsView() {
         </div>
         <div class="setting-row">
           <div class="setting-info">
+            <div class="setting-title">${esc(t("stream_cache_auto_pct"))}</div>
+            <div class="setting-hint">${esc(t("stream_cache_auto_pct_hint"))}</div>
+          </div>
+          ${fselectHtml("cfgStreamCacheAutoPct", autoPctOpts, String(c.stream_cache_auto_complete_pct || 85))}
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
             <div class="setting-title">${esc(t("segment_workers"))} (<span id="workersVal">${c.segment_workers || 8}</span>)</div>
             <div class="setting-hint">${esc(t("segment_workers_hint"))}</div>
           </div>
@@ -2635,7 +3071,7 @@ function renderSettingsView() {
         <h3>${esc(t("settings_about"))}</h3>
         <div class="about-banner">
           <div class="setting-info">
-            <div class="setting-title">Forja Desktop v${esc(state.health.version || "2.1.0")}</div>
+            <div class="setting-title">Forja Desktop v${esc(state.health.version || "2.2.0")}</div>
             <div class="setting-hint">${esc(t("about_engine"))}: ${esc(state.health.ffmpeg_available ? t("about_engine_ok") : t("about_engine_missing"))}</div>
             ${adv && state.health.log_path ? `<div class="setting-hint" style="margin-top:4px;word-break:break-all;">Log: ${esc(state.health.log_path)}</div>` : ""}
           </div>
@@ -2692,6 +3128,9 @@ function renderSettingsView() {
     if (sub) sub.classList.toggle("dimmed", !enabled);
     savePatch({ stream_cache_enabled: enabled }).then(() => refreshStreamCacheStats());
   });
+  document.getElementById("cfgStreamCacheAutoComplete").addEventListener("change", (e) => {
+    savePatch({ stream_cache_auto_complete: e.target.checked }).then(() => refreshStreamCacheStats());
+  });
   document.getElementById("cfgBrowseCacheBtn").addEventListener("click", async () => {
     const res = await api("/api/dialog/cache_folder", { method: "POST" });
     if (res.path) {
@@ -2736,6 +3175,9 @@ function renderSettingsView() {
     document.getElementById("cfgSaveSrt").addEventListener("change", (e) => savePatch({ save_subtitle_file: e.target.checked }));
     bindFSelect("cfgStreamCachePolicy", (val) => {
       savePatch({ stream_cache_policy: val }).then(() => refreshStreamCacheStats());
+    });
+    bindFSelect("cfgStreamCacheAutoPct", (val) => {
+      savePatch({ stream_cache_auto_complete_pct: Number(val) }).then(() => refreshStreamCacheStats());
     });
     document.getElementById("cfgImageProxy").addEventListener("change", (e) => savePatch({ use_image_proxy: e.target.checked }));
     const workersRange = document.getElementById("cfgWorkers");
@@ -2998,7 +3440,24 @@ function playNextInPlaylist() {
   }
 }
 
-async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle = "", playlist = [], playlistIndex = -1 }) {
+async function playHlsStream({
+  videoId,
+  streamUrl = "",
+  showTitle = "",
+  epTitle = "",
+  rawTitle = "",
+  seasonNumber = 0,
+  episodeNumber = 0,
+  slug = "",
+  thumb = "",
+  duration = 0,
+  year = "",
+  isSeries = false,
+  isWatchCache = false,
+  offlineOnly = false,
+  playlist = [],
+  playlistIndex = -1,
+}) {
   const modal = document.getElementById("playerModal");
   const video = document.getElementById("cinemaVideo");
   const spinner = document.getElementById("playerSpinner");
@@ -3010,9 +3469,11 @@ async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle 
   state.playerPlaylist = playlist || [];
   state.playerPlaylistIdx = playlistIndex;
 
+  const useOfflineSynth = Boolean(isWatchCache || offlineOnly || state.offlineMode);
+
   document.getElementById("playerShowTitle").textContent = showTitle || "Forja";
   document.getElementById("playerEpTitle").textContent = epTitle || "";
-  document.getElementById("playerModePill").textContent = "HLS";
+  document.getElementById("playerModePill").textContent = useOfflineSynth ? "OFFLINE" : "HLS";
   document.getElementById("playerQualityBtn").textContent = "Auto";
   document.getElementById("playerSubMenuWrap").classList.add("hidden");
   document.getElementById("scrubberFill").style.width = "0%";
@@ -3028,9 +3489,31 @@ async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle 
   spinner.classList.remove("hidden");
   resetPlayerIdle();
 
+  // Persist rich offline metadata + cache episode thumbnail on disk in background
+  if (!isWebMode() && !isWatchCache && videoId && videoId !== "trailer") {
+    fetch(`${API_BASE}/api/stream_cache/meta`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        video_id: String(videoId),
+        title: rawTitle || epTitle || showTitle,
+        show_name: isSeries ? showTitle : "",
+        season_number: seasonNumber || 0,
+        episode_number: episodeNumber || 0,
+        slug: slug || "",
+        thumb: thumb || "",
+        duration: duration || 0,
+        year: year || "",
+        is_series: Boolean(isSeries),
+        stream_url: streamUrl || "",
+      }),
+    }).catch(() => {});
+  }
+
   // Check if this episode already has saved Watch Cache parts (and at what resolution)
   let preferredHeight = 0;
   let cachedPercent = 0;
+  let isCompleteCached = false;
   if (!isWebMode() && videoId && videoId !== "trailer") {
     try {
       const stRes = await api(`/api/stream_cache/videos?ids=${encodeURIComponent(String(videoId))}`);
@@ -3038,6 +3521,7 @@ async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle 
       if (info && info.cached_segments > 0) {
         preferredHeight = Number(info.preferred_height || 0);
         cachedPercent = Number(info.percent || 0);
+        isCompleteCached = Boolean(info.offline_complete);
       }
     } catch (_e) {}
   }
@@ -3045,10 +3529,18 @@ async function playHlsStream({ videoId, streamUrl = "", showTitle = "", epTitle 
   // Guard against user closing player while local status lookup was in flight
   if (!state.playerOpen) return;
 
-  const qs = new URLSearchParams();
-  if (videoId) qs.set("video_id", String(videoId));
-  if (streamUrl) qs.set("stream_url", streamUrl);
-  const masterUrl = `${API_BASE}/api/hls/master?${qs.toString()}`;
+  let masterUrl = "";
+  if (useOfflineSynth || isCompleteCached) {
+    // Play directly from synthesized local Watch Cache master (0ms, zero internet, glitch-free across ABR!)
+    const allowGaps = !state.offlineMode && !offlineOnly && !isCompleteCached;
+    masterUrl = `${API_BASE}/api/hls/offline_master?video_id=${encodeURIComponent(String(videoId))}&gaps=${allowGaps ? "1" : "0"}`;
+    document.getElementById("playerModePill").textContent = isCompleteCached ? "OFFLINE" : "CACHE";
+  } else {
+    const qs = new URLSearchParams();
+    if (videoId) qs.set("video_id", String(videoId));
+    if (streamUrl) qs.set("stream_url", streamUrl);
+    masterUrl = `${API_BASE}/api/hls/master?${qs.toString()}`;
+  }
 
   const slow = Boolean(state.config.slow_wifi_mode);
   logUI("info", `Starting HLS playback: ${showTitle} - ${epTitle}`, {
@@ -3244,8 +3736,9 @@ function closePlayer() {
     document.exitFullscreen().catch(() => {});
   }
   document.getElementById("playerModal").classList.add("hidden");
-  if (state.view === "detail") {
-    refreshDetailCacheBadges();
+  if (!isWebMode()) {
+    refreshLibrary(true);
+    if (state.view === "detail") refreshDetailCacheBadges();
   }
 }
 
@@ -3454,6 +3947,23 @@ function connectEvents() {
     if (state.view === "downloads") updateDownloadStatsInPlace();
   });
 
+  let cacheRefreshTimer = null;
+  es.addEventListener("cache_update", (ev) => {
+    try {
+      const payload = JSON.parse(ev.data);
+      if (payload.stats) {
+        state.streamCacheStats = payload.stats;
+        const box = document.getElementById("streamCacheUsageBox");
+        if (box) box.innerHTML = renderStreamCacheUsageHtml(payload.stats);
+      }
+    } catch (_e) {}
+    clearTimeout(cacheRefreshTimer);
+    cacheRefreshTimer = setTimeout(() => {
+      refreshLibrary(true);
+      if (state.view === "detail") refreshDetailCacheBadges();
+    }, 450);
+  });
+
   es.onerror = () => {};
 }
 
@@ -3532,6 +4042,18 @@ async function init() {
   document.getElementById("dismissWarnBtn").addEventListener("click", () => {
     document.getElementById("ffmpegWarnBanner").classList.add("hidden");
   });
+
+  const offlineToggleBtn = document.getElementById("offlineModeToggleBtn");
+  if (offlineToggleBtn) {
+    offlineToggleBtn.addEventListener("click", () => {
+      if (state.offlineMode) exitOfflineMode();
+      else enterOfflineMode(false);
+    });
+  }
+  const offlineReconnectBtn = document.getElementById("offlineReconnectBtn");
+  if (offlineReconnectBtn) {
+    offlineReconnectBtn.addEventListener("click", () => exitOfflineMode());
+  }
 
   document.getElementById("brandHome").addEventListener("click", () => {
     setSidebarOpen(false);

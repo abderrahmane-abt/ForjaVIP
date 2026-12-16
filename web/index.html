@@ -113,6 +113,17 @@
         </div>
 
         <div class="topbar-actions">
+          <button class="offline-toggle-btn hidden" id="offlineModeToggleBtn" title="Offline Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+              <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            <span id="offlineModeToggleText" data-i18n="offline_mode_btn">بدون إنترنت</span>
+          </button>
+
           <button class="live-dl-pill hidden" id="liveDownloadPill">
             <span class="pulse-dot"></span>
             <span id="liveDownloadText">0 MB/s</span>
@@ -130,6 +141,21 @@
       <div class="alert-banner hidden" id="ffmpegWarnBanner">
         <span data-i18n="toast_ffmpeg_missing">FFmpeg introuvable — requis pour fusionner en MP4</span>
         <button class="btn btn-ghost btn-sm" id="dismissWarnBtn">&times;</button>
+      </div>
+
+      <!-- Offline Mode Banner (shown automatically when offline or manually toggled) -->
+      <div class="offline-banner hidden" id="offlineModeBanner">
+        <div class="offline-banner-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="1" y1="1" x2="23" y2="23"/>
+            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20"/>
+          </svg>
+          <span id="offlineBannerText" data-i18n="offline_banner_msg">وضع عدم الاتصال — يتم عرض الفيديوهات المحملة والمحفوظة تلقائياً فقط</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="offlineReconnectBtn" data-i18n="go_online">إعادة الاتصال بالإنترنت</button>
       </div>
 
       <!-- Dynamic Page Container -->

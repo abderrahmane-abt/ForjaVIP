@@ -44,6 +44,8 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "stream_cache_dir": default_stream_cache_dir(),
     "stream_cache_max_gb": 10.0,
     "stream_cache_policy": "stop",  # "stop" | "auto_evict"
+    "stream_cache_auto_complete": True,
+    "stream_cache_auto_complete_pct": 85,
     "slow_wifi_mode": False,
 }
 
@@ -176,12 +178,18 @@ class ConfigManager:
                 elif key == "stream_cache_policy":
                     val = str(value or "stop").strip().lower()
                     value = val if val in ("stop", "auto_evict") else "stop"
+                elif key == "stream_cache_auto_complete_pct":
+                    try:
+                        value = max(50, min(99, int(value)))
+                    except (ValueError, TypeError):
+                        value = 85
                 elif key in (
                     "embed_subtitles",
                     "save_subtitle_file",
                     "organize_by_show",
                     "use_image_proxy",
                     "stream_cache_enabled",
+                    "stream_cache_auto_complete",
                     "slow_wifi_mode",
                 ):
                     value = bool(value)
@@ -199,6 +207,7 @@ class ConfigManager:
                 "stream_cache_enabled",
                 "stream_cache_dir",
                 "stream_cache_max_gb",
+                "stream_cache_auto_complete",
                 "slow_wifi_mode",
             )
             preserved = {k: self._config.get(k, DEFAULT_CONFIG[k]) for k in keep_keys}
