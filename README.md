@@ -5,7 +5,8 @@
 
   <p>
     <strong>English</strong> ·
-    <a href="./README.ar.md">العربية</a>
+    <a href="./README.ar.md">العربية</a> ·
+    <a href="./README.ma.md">الدارجة المغربية</a>
   </p>
 
   <p>
@@ -58,9 +59,9 @@ The Windows `.exe` release is **100% standalone with FFmpeg bundled inside** —
   - Parallel segment engine (2–16 workers) with no `yt-dlp` dependency.
   - Lossless MP4 remuxing via FFmpeg (`-f hls -c copy -movflags +faststart`) with **0.00 ms A/V drift**.
   - Whole-season batch queueing, Pause/Resume, crash recovery, automatic folder organization, and VTT-to-SRT subtitle extraction (`AR`, `FR`, `EN`, `TZM`).
-- **Smart Local Watch Cache, >=85% Auto-Complete & True Offline Mode (v2.2):**
+- **Smart Local Watch Cache, >=85% Idle Auto-Complete & True Offline Mode (v2.2.1):**
   - **Save Watched Parts Locally:** Optional Settings toggle that persists watched HLS segments (video + audio) using token-free keys — rewatching days or weeks later plays saved parts instantaneously from disk and pulls only unwatched parts from the internet.
-  - **Smart `>=85%` Intro/Outro Auto-Complete:** Once you watch 85%+ of an episode (skipping intro/credits), quietly fetches only the tiny missing parts in the background so it becomes **100% Offline Ready**.
+  - **Smart `>=85%` Intro/Outro Idle Auto-Complete:** Once you watch 85%+ of an episode (skipping intro/credits), pauses with **0 bytes/s** while you're watching and automatically fetches only the tiny missing parts once you stop watching so it becomes **100% Offline Ready**.
   - **True Offline Mode UI + Unified Offline Library & Downloads:** 1-click **Offline Mode** topbar switch (plus automatic Offline Mode fallback if Wi-Fi drops), displaying downloaded `.mp4` files AND auto-saved Watch Cache episodes with 1-click **Save as MP4 (0 MB network)**, **Finish Remaining %**, and single-episode delete.
   - **Custom Folder & Storage Cap:** Configurable Watch Cache folder (native Browse picker), storage limit (e.g. `10 GB`, automatically stops saving once reached, or LRU auto-evict in Advanced Settings), and live usage bar.
   - **Slow Wi-Fi Mode (Anti-Buffering):** 1-click toggle in Settings and inside the Cinema Player — fast-start quality, deep 3–5 min buffer cushion, parallel look-ahead prefetching, automatic BunnyCDN `403` token renewal, and automatic fatal error recovery.
